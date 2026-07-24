@@ -1,0 +1,4 @@
+interface:
+  display_name: "Humanizer CS"
+  short_description: "Humanize issues, PRs, and code review"
+  default_prompt: "Use $humanizer-cs to revise this issue, PR, or review comment without changing its technical claims."

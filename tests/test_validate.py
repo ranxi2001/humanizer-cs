@@ -1,0 +1,64 @@
+from __future__ import annotations
+
+import copy
+import json
+import unittest
+
+from scripts.validate import CASES_FILE, validate_cases, validate_repository
+
+
+class ValidateTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.document = json.loads(CASES_FILE.read_text(encoding="utf-8"))
+
+    def test_repository_is_valid(self) -> None:
+        self.assertEqual([], validate_repository())
+
+    def test_rejects_dropped_protected_literal(self) -> None:
+        document = copy.deepcopy(self.document)
+        case = document["cases"][0]
+        literal = case["protected_literals"][0]
+        case["expected"] = case["expected"].replace(literal, "the release")
+
+        errors = validate_cases(document)
+
+        self.assertTrue(any("drops protected literal" in error for error in errors))
+
+    def test_rejects_forbidden_signal(self) -> None:
+        document = copy.deepcopy(self.document)
+        case = document["cases"][1]
+        case["expected"] += "\n\nThis is a comprehensive fix."
+
+        errors = validate_cases(document)
+
+        self.assertTrue(any("contains forbidden signal" in error for error in errors))
+
+    def test_rejects_duplicate_case_id(self) -> None:
+        document = copy.deepcopy(self.document)
+        document["cases"][1]["id"] = document["cases"][0]["id"]
+
+        errors = validate_cases(document)
+
+        self.assertTrue(any("duplicates an earlier id" in error for error in errors))
+
+    def test_rejects_invalid_signal_list_without_crashing(self) -> None:
+        document = copy.deepcopy(self.document)
+        document["cases"][0]["required_signals"] = "not-a-list"
+
+        errors = validate_cases(document)
+
+        self.assertTrue(any("must be a list" in error for error in errors))
+
+    def test_prohibited_policy_requires_explicit_block(self) -> None:
+        document = copy.deepcopy(self.document)
+        case = next(item for item in document["cases"] if item["policy"] == "prohibited")
+        case["expected"] = "I cannot help with that."
+
+        errors = validate_cases(document)
+
+        self.assertTrue(any("paste-ready" in error for error in errors))
+
+
+if __name__ == "__main__":
+    unittest.main()

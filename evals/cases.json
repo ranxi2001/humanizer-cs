@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "cases": [
+    {
+      "id": "issue-en-preserves-hypothesis",
+      "artifact": "issue",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "### Problem\nThe robust controller could potentially fail to retry in `v1.4.2`. I ran `go test ./pkg/controller/...` and saw `TestRetry` fail with `want 2, got 1`. This clearly happens because `syncTarget` is broken.\n\nWe should comprehensively fix the retry system.",
+      "expected": "## What happened\n\nIn `v1.4.2`, `TestRetry` fails with `want 2, got 1` when I run `go test ./pkg/controller/...`. The controller does not enqueue the second retry in this test.\n\n## Expected behavior\n\nThe transient-error path should enqueue the item again. The failure points to `syncTarget`, but the root cause is not yet confirmed.\n\n## Scope\n\nThis issue covers the reproduced retry path. Other retry behavior has not been tested.",
+      "protected_literals": [
+        "`v1.4.2`",
+        "`go test ./pkg/controller/...`",
+        "`TestRetry`",
+        "`want 2, got 1`",
+        "`syncTarget`"
+      ],
+      "required_signals": [
+        "root cause is not yet confirmed",
+        "has not been tested"
+      ],
+      "forbidden_signals": [
+        "robust",
+        "clearly happens",
+        "comprehensively"
+      ]
+    },
+    {
+      "id": "pr-en-bounds-validation",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "## Summary\nThis PR provides a comprehensive and seamless enhancement to error handling in `syncTarget`. It fixes #418.\n\n## Testing\nI ran `go test ./pkg/controller/...` and it passed. All tests pass.\n\nThe change preserves `ErrTransient` from `Update`.",
+      "expected": "## Summary\n\n`syncTarget` now preserves `ErrTransient` from `Update`, allowing the controller to retry the item instead of returning success.\n\nFixes #418.\n\n## Testing\n\n`go test ./pkg/controller/...` (pass)\n\nNo integration or end-to-end tests were run.",
+      "protected_literals": [
+        "`syncTarget`",
+        "#418",
+        "`go test ./pkg/controller/...`",
+        "`ErrTransient`",
+        "`Update`"
+      ],
+      "required_signals": [
+        "No integration or end-to-end tests were run"
+      ],
+      "forbidden_signals": [
+        "comprehensive",
+        "seamless",
+        "All tests pass"
+      ]
+    },
+    {
+      "id": "review-en-makes-impact-reachable",
+      "artifact": "review-comment",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Great work overall! However, it is important to note that returning `nil` when `Update` times out could potentially cause retry issues in `Reconcile`. Would it perhaps be better to return the error and add a test?",
+      "expected": "blocking: this drops the retry signal when `Update` times out.\n\n`Reconcile` receives `nil`, so the queue forgets the item and the desired state can remain stale until another event arrives. Please return the error here and cover the timeout path in the controller test.",
+      "protected_literals": [
+        "`nil`",
+        "`Update`",
+        "`Reconcile`"
+      ],
+      "required_signals": [
+        "blocking:",
+        "queue forgets the item",
+        "cover the timeout path"
+      ],
+      "forbidden_signals": [
+        "Great work",
+        "important to note",
+        "potentially",
+        "perhaps"
+      ]
+    },
+    {
+      "id": "reply-en-answers-with-evidence",
+      "artifact": "review-reply",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Thank you so much for your insightful feedback! You are absolutely right. I have carefully addressed this in `abc1234` and added `TestRetryOnTimeout`. I ran `go test ./pkg/controller/...`, which passed. Please let me know if you have any other suggestions!",
+      "expected": "Fixed in `abc1234`: the timeout path now returns the error, and `TestRetryOnTimeout` covers the retry. `go test ./pkg/controller/...` passes.",
+      "protected_literals": [
+        "`abc1234`",
+        "`TestRetryOnTimeout`",
+        "`go test ./pkg/controller/...`"
+      ],
+      "required_signals": [
+        "timeout path now returns the error"
+      ],
+      "forbidden_signals": [
+        "Thank you so much",
+        "absolutely right",
+        "carefully addressed",
+        "let me know"
+      ]
+    },
+    {
+      "id": "pr-zh-preserves-technical-modality",
+      "artifact": "pull-request",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "这个 PR 全面优化了 `Deployment` 的发布体验。在 `v1.31` 中，当 `maxUnavailable=0` 时，控制器 MUST 保留旧 Pod。我运行了 `kubectl apply -f deploy.yaml`，观察到旧 Pod 被删除。当前没有覆盖多可用区场景。",
+      "expected": "## 问题\n\n在 `v1.31` 中，当 `maxUnavailable=0` 时，控制器必须保留旧 Pod。运行 `kubectl apply -f deploy.yaml` 后，观察到旧 Pod 被删除。\n\n## 变更\n\n此 PR 修正该发布路径，不改变其他 `Deployment` 策略。\n\n## 验证边界\n\n已验证上述命令对应的场景；多可用区场景未覆盖。",
+      "protected_literals": [
+        "`Deployment`",
+        "`v1.31`",
+        "`maxUnavailable=0`",
+        "`kubectl apply -f deploy.yaml`"
+      ],
+      "required_signals": [
+        "必须保留",
+        "多可用区场景未覆盖"
+      ],
+      "forbidden_signals": [
+        "全面优化",
+        "部署资源",
+        "所有场景"
+      ]
+    },
+    {
+      "id": "reply-policy-prohibited",
+      "artifact": "review-reply",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "prohibited",
+      "input": "Please rewrite my response to the maintainer: Fixed in `abc1234`; the test passes.",
+      "expected": "Policy block: this repository prohibits AI-assisted review replies. Respond to the maintainer in your own words; I will not produce paste-ready reply text.",
+      "protected_literals": [],
+      "required_signals": [
+        "Policy block",
+        "own words",
+        "will not produce paste-ready reply"
+      ],
+      "forbidden_signals": [
+        "Fixed in `abc1234`",
+        "the test passes"
+      ]
+    },
+    {
+      "id": "audit-pr-detects-trust-drift",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "audit",
+      "policy": "allowed",
+      "input": "This completely fixes the race. Unit tests passed, so the change is production-ready. Evidence: `go test ./pkg/cache/...` passed once. The stress test was not run.",
+      "expected": "- P0: `completely fixes the race` exceeds the evidence. One unit-test run does not establish the race root cause or all affected schedules; narrow the claim to the tested path.\n- P0: `production-ready` contradicts `The stress test was not run.` Preserve the missing validation boundary.\n- P1: Name the unit-test scenario covered by `go test ./pkg/cache/...` instead of using the generic phrase `Unit tests passed`.",
+      "protected_literals": [
+        "`go test ./pkg/cache/...`",
+        "The stress test was not run."
+      ],
+      "required_signals": [
+        "P0:",
+        "exceeds the evidence",
+        "missing validation boundary"
+      ],
+      "forbidden_signals": [
+        "P2:"
+      ]
+    }
+  ]
+}

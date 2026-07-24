@@ -1,0 +1,106 @@
+# humanizer-cs
+
+[简体中文](README.zh-CN.md)
+
+Trustworthy developer communication for AI-assisted open source.
+
+`humanizer-cs` revises GitHub issues, pull requests, code review comments, review replies, and maintainer discussions. It protects technical claims, verification boundaries, review severity, project terminology, and repository policy before it touches style.
+
+Here, `CS` means computer science and software engineering, not customer service.
+
+This is not an AI-detector bypass. It does not add fake personality, invent tests, impersonate a contributor, or hide assistance where disclosure is required.
+
+## Why this exists
+
+Most humanizer skills are built for articles, blogs, academic prose, or detector scores. Developer collaboration has a different trust model:
+
+- an issue must separate observed behavior from a hypothesized root cause;
+- a pull request must describe the contract change, validation, and residual risk;
+- a review comment must make severity, trigger, impact, and evidence clear;
+- a review reply must answer the technical request without claiming unperformed work;
+- English-Chinese translation must preserve identifiers, normative language, and project terminology;
+- repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
+
+The detailed landscape review is in [docs/research.md](docs/research.md). The product invariants and evaluation model are in [docs/design.md](docs/design.md).
+
+## Trust contract
+
+The skill applies three gates in order:
+
+1. **Policy:** read the target project's current AI, disclosure, template, and contribution rules.
+2. **Technical truth:** freeze identifiers, evidence level, test results, severity, and uncertainty.
+3. **Communication:** fit the issue, PR, review, reply, or discussion contract and remove low-signal AI phrasing.
+
+If project policy forbids AI assistance for the requested artifact, the skill stops without generating paste-ready text.
+
+## Example
+
+Before:
+
+> Great work overall! However, it is important to note that this implementation could potentially lead to issues with retries. Would it perhaps be better to consider returning the error?
+
+After:
+
+> blocking: this drops the retry signal when `Update` returns a transient error.
+>
+> `Reconcile` receives `nil`, so the queue forgets the item and the desired state can remain stale until another event arrives. Please return the error here and cover the timeout path in the controller test.
+
+The rewrite is more human because its judgment is inspectable, not because it contains casual language.
+
+## Install
+
+After the repository is published, Agent Skills clients can install it with:
+
+```bash
+npx skills add ranxi2001/humanizer-cs
+```
+
+Manual installation uses the standard skill directory:
+
+```bash
+cp -R skills/humanizer-cs /path/to/your/skills/
+```
+
+The runtime artifact is [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKILL.md). It follows the open Agent Skills directory format and has no runtime dependencies or network calls.
+
+## Use
+
+```text
+Use $humanizer-cs to rewrite this PR body without changing its test claims.
+Use $humanizer-cs in audit mode on these review comments.
+Use $humanizer-cs to translate this issue to Chinese and preserve Kubernetes API terms.
+```
+
+The skill supports:
+
+- `rewrite`: return the revised artifact;
+- `audit`: report trust, reviewability, and style defects without rewriting;
+- English, Simplified Chinese, and mixed technical text;
+- project templates and project-specific terminology;
+- policy-blocked output when AI assistance is not allowed.
+
+## Repository layout
+
+```text
+skills/humanizer-cs/     Portable skill and on-demand references
+evals/cases.json         Bilingual artifact-level behavior cases
+scripts/validate.py      Dependency-free package and fixture validation
+tests/                   Validator tests
+docs/                    Research and design decisions
+```
+
+## Develop
+
+Python 3.11 or newer is required for repository validation. The skill itself is plain Markdown.
+
+```bash
+make check
+```
+
+Contributors with Codex's `skill-creator` installed can also run `make validate-skill` for its additional format check.
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) before changing a trust invariant or adding a language.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

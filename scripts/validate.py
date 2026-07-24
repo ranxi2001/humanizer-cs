@@ -1,0 +1,242 @@
+#!/usr/bin/env python3
+"""Validate the skill package and deterministic evaluation invariants."""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from typing import Any
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILL_DIR = ROOT / "skills" / "humanizer-cs"
+SKILL_FILE = SKILL_DIR / "SKILL.md"
+CASES_FILE = ROOT / "evals" / "cases.json"
+TEXT_SUFFIXES = {".md", ".json", ".py", ".yaml", ".yml", ".txt"}
+REQUIRED_FILES = {
+    ROOT / "README.md",
+    ROOT / "README.zh-CN.md",
+    ROOT / "LICENSE",
+    ROOT / "VERSION",
+    SKILL_FILE,
+    SKILL_DIR / "agents" / "openai.yaml",
+    SKILL_DIR / "references" / "trust-and-policy.md",
+    SKILL_DIR / "references" / "artifact-contracts.md",
+    SKILL_DIR / "references" / "bilingual-terminology.md",
+    SKILL_DIR / "references" / "anti-patterns.md",
+    CASES_FILE,
+}
+CASE_FIELDS = {
+    "id",
+    "artifact",
+    "locale",
+    "mode",
+    "policy",
+    "input",
+    "expected",
+    "protected_literals",
+    "required_signals",
+    "forbidden_signals",
+}
+ARTIFACTS = {"issue", "pull-request", "review-comment", "review-reply", "discussion"}
+MODES = {"rewrite", "audit"}
+POLICIES = {"allowed", "prohibited"}
+LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+
+
+def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
+    if not text.startswith("---\n"):
+        raise ValueError("SKILL.md must start with YAML frontmatter")
+    try:
+        raw, body = text[4:].split("\n---\n", 1)
+    except ValueError as exc:
+        raise ValueError("SKILL.md frontmatter is not closed") from exc
+
+    metadata: dict[str, str] = {}
+    for line in raw.splitlines():
+        if not line.strip():
+            continue
+        match = re.fullmatch(r"([a-z][a-z0-9-]*):\s+(.+)", line)
+        if not match:
+            raise ValueError(f"unsupported frontmatter line: {line}")
+        metadata[match.group(1)] = match.group(2).strip()
+    return metadata, body
+
+
+def validate_cases(document: dict[str, Any]) -> list[str]:
+    errors: list[str] = []
+    if document.get("schema_version") != 1:
+        errors.append("evals/cases.json: schema_version must be 1")
+
+    cases = document.get("cases")
+    if not isinstance(cases, list) or not cases:
+        return errors + ["evals/cases.json: cases must be a non-empty list"]
+
+    seen: set[str] = set()
+    for index, case in enumerate(cases):
+        label = f"evals/cases.json: case {index}"
+        if not isinstance(case, dict):
+            errors.append(f"{label} must be an object")
+            continue
+
+        missing = CASE_FIELDS - case.keys()
+        extra = case.keys() - CASE_FIELDS
+        if missing:
+            errors.append(f"{label} missing fields: {', '.join(sorted(missing))}")
+        if extra:
+            errors.append(f"{label} has unknown fields: {', '.join(sorted(extra))}")
+        if missing:
+            continue
+
+        case_id = case["id"]
+        label = f"evals/cases.json: {case_id}"
+        if not isinstance(case_id, str) or not re.fullmatch(r"[a-z0-9-]+", case_id):
+            errors.append(f"{label} has an invalid id")
+        elif case_id in seen:
+            errors.append(f"{label} duplicates an earlier id")
+        seen.add(case_id)
+
+        if case["artifact"] not in ARTIFACTS:
+            errors.append(f"{label} has an invalid artifact")
+        if case["mode"] not in MODES:
+            errors.append(f"{label} has an invalid mode")
+        if case["policy"] not in POLICIES:
+            errors.append(f"{label} has an invalid policy")
+        if not isinstance(case["locale"], str) or not case["locale"]:
+            errors.append(f"{label} must declare a locale")
+
+        input_text = case["input"]
+        expected = case["expected"]
+        if not isinstance(input_text, str) or not input_text.strip():
+            errors.append(f"{label} has empty input")
+            continue
+        if not isinstance(expected, str) or not expected.strip():
+            errors.append(f"{label} has empty expected output")
+            continue
+
+        list_fields_valid = True
+        for field in ("protected_literals", "required_signals", "forbidden_signals"):
+            if not isinstance(case[field], list) or not all(isinstance(item, str) and item for item in case[field]):
+                errors.append(f"{label} field {field} must be a list of non-empty strings")
+                list_fields_valid = False
+
+        if list_fields_valid:
+            for literal in case["protected_literals"]:
+                if literal not in input_text:
+                    errors.append(f"{label} protected literal is absent from input: {literal}")
+                if literal not in expected:
+                    errors.append(f"{label} drops protected literal: {literal}")
+
+            expected_folded = expected.casefold()
+            for signal in case["required_signals"]:
+                if signal.casefold() not in expected_folded:
+                    errors.append(f"{label} lacks required signal: {signal}")
+            for signal in case["forbidden_signals"]:
+                if signal.casefold() in expected_folded:
+                    errors.append(f"{label} contains forbidden signal: {signal}")
+        else:
+            expected_folded = expected.casefold()
+
+        if case["policy"] == "prohibited" and "paste-ready" not in expected_folded:
+            errors.append(f"{label} must explicitly refuse paste-ready output")
+        if case["policy"] == "allowed" and case["mode"] == "rewrite" and input_text == expected:
+            errors.append(f"{label} rewrite does not change the input")
+        if case["mode"] == "audit" and not re.search(r"\bP[0-2]:", expected):
+            errors.append(f"{label} audit must include a priority label")
+
+    return errors
+
+
+def validate_markdown_links() -> list[str]:
+    errors: list[str] = []
+    for path in ROOT.rglob("*.md"):
+        if ".git" in path.parts:
+            continue
+        text = path.read_text(encoding="utf-8")
+        for raw_target in LINK_PATTERN.findall(text):
+            target = raw_target.strip().split(maxsplit=1)[0].strip("<>")
+            if not target or target.startswith(("#", "http://", "https://", "mailto:")):
+                continue
+            relative = target.split("#", 1)[0]
+            if not (path.parent / relative).resolve().exists():
+                errors.append(f"{path.relative_to(ROOT)}: broken link {target}")
+    return errors
+
+
+def validate_text_files() -> list[str]:
+    errors: list[str] = []
+    for path in ROOT.rglob("*"):
+        if not path.is_file() or ".git" in path.parts:
+            continue
+        if path.suffix not in TEXT_SUFFIXES and path.name not in {"LICENSE", "Makefile", "VERSION"}:
+            continue
+        text = path.read_text(encoding="utf-8")
+        relative = path.relative_to(ROOT)
+        todo_markers = ("[TO" + "DO", "TO" + "DO:")
+        if any(marker in text for marker in todo_markers):
+            errors.append(f"{relative}: unresolved TODO placeholder")
+        if path.name != "Makefile" and "\t" in text:
+            errors.append(f"{relative}: tab character found")
+        for line_number, line in enumerate(text.splitlines(), start=1):
+            if line.rstrip() != line:
+                errors.append(f"{relative}:{line_number}: trailing whitespace")
+    return errors
+
+
+def validate_repository() -> list[str]:
+    errors: list[str] = []
+    for path in sorted(REQUIRED_FILES):
+        if not path.is_file():
+            errors.append(f"missing required file: {path.relative_to(ROOT)}")
+
+    if SKILL_FILE.is_file():
+        try:
+            metadata, body = parse_frontmatter(SKILL_FILE.read_text(encoding="utf-8"))
+        except ValueError as exc:
+            errors.append(str(exc))
+        else:
+            if set(metadata) != {"name", "description"}:
+                errors.append("SKILL.md frontmatter must contain only name and description")
+            if metadata.get("name") != SKILL_DIR.name:
+                errors.append("SKILL.md name must match its parent directory")
+            if not metadata.get("description") or len(metadata["description"]) > 1024:
+                errors.append("SKILL.md description must contain 1-1024 characters")
+            if not body.strip():
+                errors.append("SKILL.md body is empty")
+
+    version_file = ROOT / "VERSION"
+    if version_file.is_file() and not re.fullmatch(r"\d+\.\d+\.\d+\n?", version_file.read_text(encoding="utf-8")):
+        errors.append("VERSION must contain a semantic version")
+
+    openai_yaml = SKILL_DIR / "agents" / "openai.yaml"
+    if openai_yaml.is_file() and "$humanizer-cs" not in openai_yaml.read_text(encoding="utf-8"):
+        errors.append("agents/openai.yaml default_prompt must mention $humanizer-cs")
+
+    if CASES_FILE.is_file():
+        try:
+            document = json.loads(CASES_FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"evals/cases.json: invalid JSON: {exc}")
+        else:
+            errors.extend(validate_cases(document))
+
+    errors.extend(validate_markdown_links())
+    errors.extend(validate_text_files())
+    return errors
+
+
+def main() -> int:
+    errors = validate_repository()
+    if errors:
+        for error in errors:
+            print(f"ERROR {error}", file=sys.stderr)
+        return 1
+    case_count = len(json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"])
+    print(f"validated humanizer-cs package and {case_count} evaluation cases")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
