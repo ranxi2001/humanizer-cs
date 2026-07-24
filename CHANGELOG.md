@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 - Unreleased
+## 0.2.0 - 2026-07-24
 
 - Add a reproducible pre-2026 field corpus with 687 de-identified derived records from 88 public threads across eight mature open-source projects.
 - Add deterministic sampling, raw-text exclusion, cutoff, source-integrity, and aggregate-drift validation.

@@ -49,7 +49,7 @@
 
 ## 安装
 
-仓库发布后，可以通过兼容 Agent Skills 的安装工具安装：
+可以通过兼容 Agent Skills 的安装工具安装：
 
 ```bash
 npx skills add ranxi2001/humanizer-cs

@@ -49,7 +49,7 @@ The rewrite is more human because its judgment is inspectable, not because it co
 
 ## Install
 
-After the repository is published, Agent Skills clients can install it with:
+Agent Skills clients can install it with:
 
 ```bash
 npx skills add ranxi2001/humanizer-cs
