@@ -1,0 +1,184 @@
+{
+  "artifacts": {
+    "issue-body": {
+      "author_association_counts": {
+        "CONTRIBUTOR": 7,
+        "MEMBER": 9,
+        "NONE": 12
+      },
+      "feature_counts": {
+        "automation-command": 2,
+        "causal-language": 11,
+        "code-anchor": 22,
+        "courtesy-marker": 8,
+        "issue-reference": 4,
+        "link": 16,
+        "question-mark": 10,
+        "request-language": 15,
+        "scope-boundary": 7,
+        "technical-anchor": 24,
+        "uncertainty-marker": 11,
+        "validation-marker": 12
+      },
+      "length_bucket_counts": {
+        "1-79": 1,
+        "240-799": 10,
+        "800+": 17
+      },
+      "records": 28
+    },
+    "issue-comment": {
+      "author_association_counts": {
+        "CONTRIBUTOR": 59,
+        "MEMBER": 51,
+        "NONE": 52
+      },
+      "feature_counts": {
+        "automation-command": 33,
+        "causal-language": 16,
+        "code-anchor": 66,
+        "courtesy-marker": 34,
+        "issue-reference": 8,
+        "leading-acknowledgment": 1,
+        "link": 71,
+        "question-mark": 42,
+        "request-language": 57,
+        "scope-boundary": 17,
+        "technical-anchor": 103,
+        "uncertainty-marker": 31,
+        "validation-marker": 22
+      },
+      "length_bucket_counts": {
+        "1-79": 35,
+        "240-799": 58,
+        "80-239": 41,
+        "800+": 28
+      },
+      "records": 162
+    },
+    "pull-request-body": {
+      "author_association_counts": {
+        "COLLABORATOR": 2,
+        "CONTRIBUTOR": 25,
+        "MEMBER": 18,
+        "NONE": 11
+      },
+      "feature_counts": {
+        "automation-command": 5,
+        "causal-language": 12,
+        "code-anchor": 34,
+        "courtesy-marker": 14,
+        "issue-reference": 20,
+        "link": 28,
+        "question-mark": 17,
+        "request-language": 21,
+        "scope-boundary": 9,
+        "technical-anchor": 46,
+        "uncertainty-marker": 9,
+        "validation-marker": 23
+      },
+      "length_bucket_counts": {
+        "1-79": 4,
+        "240-799": 24,
+        "80-239": 13,
+        "800+": 15
+      },
+      "records": 56
+    },
+    "pull-request-comment": {
+      "author_association_counts": {
+        "COLLABORATOR": 35,
+        "CONTRIBUTOR": 147,
+        "MEMBER": 128,
+        "NONE": 43
+      },
+      "feature_counts": {
+        "automation-command": 38,
+        "causal-language": 29,
+        "code-anchor": 104,
+        "courtesy-marker": 120,
+        "issue-reference": 10,
+        "leading-acknowledgment": 7,
+        "link": 141,
+        "question-mark": 100,
+        "request-language": 125,
+        "scope-boundary": 26,
+        "technical-anchor": 210,
+        "uncertainty-marker": 64,
+        "validation-marker": 76
+      },
+      "length_bucket_counts": {
+        "1-79": 92,
+        "240-799": 129,
+        "80-239": 87,
+        "800+": 45
+      },
+      "records": 353
+    },
+    "review-comment": {
+      "author_association_counts": {
+        "CONTRIBUTOR": 17,
+        "MEMBER": 41
+      },
+      "feature_counts": {
+        "causal-language": 1,
+        "code-anchor": 34,
+        "courtesy-marker": 4,
+        "link": 6,
+        "question-mark": 14,
+        "request-language": 24,
+        "scope-boundary": 4,
+        "technical-anchor": 36,
+        "uncertainty-marker": 15,
+        "validation-marker": 4
+      },
+      "length_bucket_counts": {
+        "1-79": 23,
+        "240-799": 8,
+        "80-239": 27
+      },
+      "records": 58
+    },
+    "review-reply": {
+      "author_association_counts": {
+        "CONTRIBUTOR": 8,
+        "MEMBER": 22
+      },
+      "feature_counts": {
+        "code-anchor": 7,
+        "courtesy-marker": 1,
+        "leading-acknowledgment": 2,
+        "link": 2,
+        "question-mark": 4,
+        "request-language": 2,
+        "scope-boundary": 2,
+        "technical-anchor": 10,
+        "uncertainty-marker": 6,
+        "validation-marker": 5
+      },
+      "length_bucket_counts": {
+        "1-79": 17,
+        "240-799": 2,
+        "80-239": 11
+      },
+      "records": 30
+    }
+  },
+  "record_count": 687,
+  "repository_counts": {
+    "apache/arrow": 85,
+    "django/django": 48,
+    "golang/go": 91,
+    "kubernetes/kubernetes": 166,
+    "microsoft/vscode": 47,
+    "numpy/numpy": 47,
+    "python/cpython": 71,
+    "rust-lang/rust": 132
+  },
+  "schema_version": 1,
+  "thread_outcome_counts": {
+    "closed-issue": 190,
+    "closed-unmerged-pr": 262,
+    "merged-pr": 235
+  }
+}

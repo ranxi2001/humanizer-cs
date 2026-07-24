@@ -19,6 +19,8 @@ Confirmed evidence and open hypotheses
 
 Lead with what a user, caller, controller, test, or operator can observe. Keep the root cause separate unless the source path or a counterfactual confirms it. Include only environment fields that affect reproduction.
 
+Preserve the target issue template. Add a generic section only when it supplies decision-relevant information that the template does not already capture.
+
 ### Enhancement or design question
 
 ```text
@@ -46,6 +48,8 @@ Required release note or disclosure
 
 Use exact commands only when they help reviewers understand coverage. State results and skipped tiers separately. Avoid dynamic check counts and file-by-file narration that the diff already provides.
 
+Keep project-native checklists, release-note blocks, bot commands, ticket syntax, and hidden template comments. A short local fix may need only a compact body; a contract or compatibility change may need alternatives and residual risk. Do not normalize both to the same length.
+
 Example:
 
 ```markdown
@@ -72,6 +76,8 @@ Smallest correction direction or missing test
 ```
 
 Use `blocking`, `non-blocking`, `question`, `suggestion`, or the repository's established labels. Do not make every comment sound mandatory.
+
+Labels are optional unless project convention or ambiguity requires one. Inline comments already carry a diff location: a local syntax, naming, documentation, or test request may be one sentence or a focused question. Use the full trigger-consequence-evidence shape when the risk is not obvious from the location. Never invent downstream impact merely to complete the shape.
 
 Address the code:
 
@@ -101,6 +107,8 @@ What changed and where, if applicable
 Validation evidence
 Remaining disagreement or question
 ```
+
+Treat the reply as an increment to the visible thread. Do not restate the original finding or surrounding code unless the reference is needed to disambiguate the new state.
 
 Example:
 

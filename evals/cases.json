@@ -161,6 +161,54 @@
       "forbidden_signals": [
         "P2:"
       ]
+    },
+    {
+      "id": "review-en-keeps-local-comment-local",
+      "artifact": "review-comment",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Great catch overall! As a tiny readability suggestion, perhaps rename `d` to `retryDelay` because it is passed to `backoff.Next`. This is not blocking.",
+      "expected": "`d` is the retry delay passed to `backoff.Next`; could we rename it to `retryDelay`?",
+      "protected_literals": [
+        "`d`",
+        "`retryDelay`",
+        "`backoff.Next`"
+      ],
+      "required_signals": [
+        "could we rename"
+      ],
+      "forbidden_signals": [
+        "blocking:",
+        "correctness",
+        "Great catch",
+        "perhaps"
+      ]
+    },
+    {
+      "id": "pr-en-preserves-project-protocol",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "#### What type of PR is this?\n\n/kind bug\n\n#### What this PR does / why we need it:\n\nThis amazing and comprehensive PR changes `syncTarget` so transient API errors are returned. Tests were not run.\n\n#### Does this PR introduce a user-facing change?\n\n```release-note\nPreserve transient API errors from syncTarget.\n```",
+      "expected": "#### What type of PR is this?\n\n/kind bug\n\n#### What this PR does / why we need it:\n\n`syncTarget` now returns transient API errors so the controller can retry. Tests were not run.\n\n#### Does this PR introduce a user-facing change?\n\n```release-note\nPreserve transient API errors from syncTarget.\n```",
+      "protected_literals": [
+        "#### What type of PR is this?",
+        "/kind bug",
+        "#### What this PR does / why we need it:",
+        "`syncTarget`",
+        "Tests were not run.",
+        "#### Does this PR introduce a user-facing change?",
+        "```release-note\nPreserve transient API errors from syncTarget.\n```"
+      ],
+      "required_signals": [
+        "controller can retry"
+      ],
+      "forbidden_signals": [
+        "amazing",
+        "comprehensive"
+      ]
     }
   ]
 }

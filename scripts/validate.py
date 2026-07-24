@@ -9,24 +9,34 @@ import sys
 from pathlib import Path
 from typing import Any
 
+if __package__:
+    from .corpus import validate_bundle
+else:
+    from corpus import validate_bundle
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "humanizer-cs"
 SKILL_FILE = SKILL_DIR / "SKILL.md"
 CASES_FILE = ROOT / "evals" / "cases.json"
+CORPUS_DIR = ROOT / "research" / "corpus-v1"
+CORPUS_FILES = tuple(CORPUS_DIR / name for name in ("sources.json", "records.json", "summary.json"))
 TEXT_SUFFIXES = {".md", ".json", ".py", ".yaml", ".yml", ".txt"}
 REQUIRED_FILES = {
     ROOT / "README.md",
     ROOT / "README.zh-CN.md",
     ROOT / "LICENSE",
     ROOT / "VERSION",
+    ROOT / "docs" / "corpus-v1.md",
     SKILL_FILE,
     SKILL_DIR / "agents" / "openai.yaml",
     SKILL_DIR / "references" / "trust-and-policy.md",
     SKILL_DIR / "references" / "artifact-contracts.md",
     SKILL_DIR / "references" / "bilingual-terminology.md",
     SKILL_DIR / "references" / "anti-patterns.md",
+    SKILL_DIR / "references" / "field-evidence.md",
     CASES_FILE,
+    *CORPUS_FILES,
 }
 CASE_FIELDS = {
     "id",
@@ -222,6 +232,16 @@ def validate_repository() -> list[str]:
         else:
             errors.extend(validate_cases(document))
 
+    if all(path.is_file() for path in CORPUS_FILES):
+        try:
+            sources, records, summary = (
+                json.loads(path.read_text(encoding="utf-8")) for path in CORPUS_FILES
+            )
+        except json.JSONDecodeError as exc:
+            errors.append(f"historical corpus contains invalid JSON: {exc}")
+        else:
+            errors.extend(validate_bundle(sources, records, summary))
+
     errors.extend(validate_markdown_links())
     errors.extend(validate_text_files())
     return errors
@@ -234,7 +254,11 @@ def main() -> int:
             print(f"ERROR {error}", file=sys.stderr)
         return 1
     case_count = len(json.loads(CASES_FILE.read_text(encoding="utf-8"))["cases"])
-    print(f"validated humanizer-cs package and {case_count} evaluation cases")
+    record_count = len(json.loads(CORPUS_FILES[1].read_text(encoding="utf-8"))["records"])
+    print(
+        f"validated humanizer-cs package, {case_count} evaluation cases, "
+        f"and {record_count} historical records"
+    )
     return 0
 
 

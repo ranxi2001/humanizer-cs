@@ -21,7 +21,7 @@
 - 中英文转换需要保留标识符、规范性措辞、否定范围和项目统一术语；
 - 仓库可能允许 AI 生成代码，却禁止使用 AI 回复 review comment。
 
-完整调研见 [docs/research.md](docs/research.md)，产品约束和评测模型见 [docs/design.md](docs/design.md)。
+完整调研见 [docs/research.md](docs/research.md)。[历史交流语料](docs/corpus-v1.md)从 8 个成熟项目在 2026 年以前的 88 个公开线程中提取了 687 条去标识化派生记录，为不同协作产物的表达边界提供实际数据支持；产品约束和评测模型见 [docs/design.md](docs/design.md)。
 
 ## 信任契约
 
@@ -80,6 +80,8 @@ cp -R skills/humanizer-cs /path/to/your/skills/
 ```bash
 make check
 ```
+
+刷新 corpus 是可选操作，需要只读 GitHub token；常规校验使用仓库内已提交的派生快照，可以离线运行。
 
 已经安装 Codex `skill-creator` 的开发者还可以运行 `make validate-skill`，执行额外的格式校验。
 

@@ -34,6 +34,10 @@ No inspected project made all of these first-class: artifact-specific contracts,
 
 ## Findings
 
+The initial guidance review is now paired with a historical field corpus. [Historical communication corpus v1](corpus-v1.md) contains 687 de-identified derived records from 88 public threads across eight mature projects, sampled in 2019, 2021, 2023, and 2025. It preserves source URLs and transparent lexical features without storing bodies or usernames.
+
+The field evidence supports the trust and artifact boundaries while adding two false-positive guards: inline review comments can rely on their diff location and should not be expanded mechanically, and review replies are incremental state rather than standalone summaries. It also found no universal severity-label syntax, so labels remain project- and ambiguity-dependent.
+
 1. **Article humanization is mostly surface-oriented.** Existing skills contain valuable no-fabrication and false-positive rules, but their dominant units are paragraphs, rhythm, vocabulary, and voice profiles.
 2. **Developer trust is stateful.** A single verb can change an artifact's truth: `observed`, `reproduced`, `confirmed`, `fixed`, and `passed` imply different evidence.
 3. **Artifacts have different contracts.** An issue should survive a changed solution; a PR indexes behavior and validation; a review finding needs a reachable consequence; a reply must answer the current thread at the current revision.
@@ -57,5 +61,7 @@ No inspected project made all of these first-class: artifact-specific contracts,
 
 - Forward-test the skill with maintainers from different language communities.
 - Measure whether rewritten artifacts reduce clarification rounds without hiding uncertainty.
+- Add independent manual coding and inter-rater agreement before treating corpus observations as qualitative labels.
+- Add Gerrit, mailing-list, and non-English evidence without copying raw contributor text into the repository.
 - Add other languages only with a maintainer-reviewed terminology and modality guide.
 - Evaluate whether issue, PR, and review behavior eventually justify separate skills; do not split them only for packaging aesthetics.

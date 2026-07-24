@@ -35,6 +35,7 @@ The always-loaded `SKILL.md` contains routing, gates, and the final audit. Detai
 | --- | --- |
 | `trust-and-policy.md` | Always |
 | `artifact-contracts.md` | Always; select one artifact section |
+| `field-evidence.md` | Context-depth, label, or unfamiliar-project calibration |
 | `bilingual-terminology.md` | Chinese, translation, or mixed-language input |
 | `anti-patterns.md` | Audit mode or strongly templated prose |
 
@@ -52,6 +53,10 @@ Each fixture records:
 
 The dependency-free validator checks package structure and deterministic fixture invariants. These checks do not prove model behavior. Model-based forward tests remain a release requirement once an isolated evaluation runner is selected.
 
+The historical corpus is a separate evidence layer. It checks whether generic rules conflict with observed cross-project collaboration patterns, but it does not supply expected model outputs or treat frequency as quality.
+
+On 2026-07-24, two isolated fresh-context manual forward tests exercised the new corpus-derived guards. The inline review stayed a short unlabeled question without invented impact; the pull-request rewrite preserved its headings, `/kind bug`, unrun-test statement, and release-note block. These passes show that the instructions are executable, but they do not replace an automated model evaluation runner.
+
 ## Release boundary
 
-The initial local repository has no remote. Creating the public GitHub repository, pushing the branch, publishing a release, submitting to a skill directory, or announcing the project are separate external actions that require an exact review of target, text, diff, tests, and residual risks.
+The source repository is public. Pushing a branch, publishing a release, submitting to a skill directory, or announcing the project remain separate external actions that require an exact review of target, text, diff, tests, and residual risks.

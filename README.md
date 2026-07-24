@@ -21,7 +21,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
 - repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
 
-The detailed landscape review is in [docs/research.md](docs/research.md). The product invariants and evaluation model are in [docs/design.md](docs/design.md).
+The detailed landscape review is in [docs/research.md](docs/research.md). The [historical communication corpus](docs/corpus-v1.md) grounds artifact calibration in 687 de-identified derived records from 88 pre-2026 public threads across eight mature projects. The product invariants and evaluation model are in [docs/design.md](docs/design.md).
 
 ## Trust contract
 
@@ -87,6 +87,7 @@ evals/cases.json         Bilingual artifact-level behavior cases
 scripts/validate.py      Dependency-free package and fixture validation
 tests/                   Validator tests
 docs/                    Research and design decisions
+research/corpus-v1/      Source index and de-identified derived features
 ```
 
 ## Develop
@@ -96,6 +97,8 @@ Python 3.11 or newer is required for repository validation. The skill itself is 
 ```bash
 make check
 ```
+
+Corpus refresh is optional and requires a read-only GitHub token; normal validation is offline and uses the checked-in derived snapshot.
 
 Contributors with Codex's `skill-creator` installed can also run `make validate-skill` for its additional format check.
 
