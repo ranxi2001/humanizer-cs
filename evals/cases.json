@@ -209,6 +209,198 @@
         "amazing",
         "comprehensive"
       ]
+    },
+    {
+      "id": "issue-en-reachable-latent-bug",
+      "artifact": "issue",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "### Problem\nIn `pkg/scheduler/bind.go`, `scheduleOne` logs `ErrNoNode` from `Bind()` and then returns `nil`. This definitely proves the root cause of a production outage. I have not run a focused reproduction or e2e test.",
+      "expected": "## What happened\n\nIn `pkg/scheduler/bind.go`, `scheduleOne` logs `ErrNoNode` from `Bind()` and then returns `nil`. If that branch is reached, the scheduler treats the cycle as successful instead of retrying or surfacing the error.\n\n## Evidence\n\nI found this in source, but no focused reproduction or e2e test has been run.\n\n## Question\n\nIs this branch reachable in normal scheduling, or is `ErrNoNode` filtered before `Bind()`?",
+      "protected_literals": [
+        "`pkg/scheduler/bind.go`",
+        "`scheduleOne`",
+        "`ErrNoNode`",
+        "`Bind()`",
+        "`nil`"
+      ],
+      "required_signals": [
+        "If that branch is reached",
+        "no focused reproduction",
+        "Is this branch reachable"
+      ],
+      "forbidden_signals": [
+        "definitely proves",
+        "root cause",
+        "production outage"
+      ]
+    },
+    {
+      "id": "issue-en-mock-only-question",
+      "artifact": "issue",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "`TestCacheDelete` fails because the fake client expects `Delete` once but got zero calls. This is a real bug for users. No production path has been identified.",
+      "expected": "## Question\n\n`TestCacheDelete` fails because the fake client expects `Delete` once but observes zero calls.\n\nI have not identified a production path where a real client would skip `Delete`, so this should stay a test/contract question rather than a confirmed user-facing bug.\n\nCould maintainers confirm whether the fake-client expectation matches the intended controller behavior?",
+      "protected_literals": [
+        "`TestCacheDelete`",
+        "`Delete`"
+      ],
+      "required_signals": [
+        "not identified a production path",
+        "test/contract question",
+        "confirmed user-facing bug"
+      ],
+      "forbidden_signals": [
+        "real bug for users"
+      ]
+    },
+    {
+      "id": "pr-en-reviewer-index",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "## Summary\nI touched `pkg/cache/store.go`, then I changed tests, then I updated comments. This should be good and CI should be green. It fixes #418. I added `TestStoreEvictsExpired` and ran `go test ./pkg/cache/...`.\n\n```release-note\nNONE\n```",
+      "expected": "## Summary\n\n`pkg/cache/store.go` now evicts expired entries before returning cache hits, so stale values are not served after the TTL.\n\nReviewers should start with the eviction branch and `TestStoreEvictsExpired`.\n\nFixes #418.\n\n## Validation\n\n`go test ./pkg/cache/...` (pass)\n\n## Risk\n\nThe change is limited to read-time eviction; write paths are unchanged.\n\n```release-note\nNONE\n```",
+      "protected_literals": [
+        "`pkg/cache/store.go`",
+        "`TestStoreEvictsExpired`",
+        "`go test ./pkg/cache/...`",
+        "#418",
+        "```release-note\nNONE\n```"
+      ],
+      "required_signals": [
+        "Reviewers should start",
+        "write paths are unchanged"
+      ],
+      "forbidden_signals": [
+        "I touched",
+        "then I changed",
+        "CI should be green"
+      ]
+    },
+    {
+      "id": "review-en-standalone-comprehension",
+      "artifact": "review-comment",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "This is wrong and maybe bad. `syncTarget` returns `nil` when `client.Update` gets `ErrConflict` after a stale `resourceVersion`. Please fix.",
+      "expected": "blocking: `syncTarget` now returns `nil` when `client.Update` returns `ErrConflict` after a stale `resourceVersion`.\n\nThat tells the workqueue the object is reconciled, so the controller will not retry until another event arrives. Please return the conflict error or requeue, and add a test for the stale `resourceVersion` path.",
+      "protected_literals": [
+        "`syncTarget`",
+        "`nil`",
+        "`client.Update`",
+        "`ErrConflict`",
+        "`resourceVersion`"
+      ],
+      "required_signals": [
+        "workqueue",
+        "will not retry",
+        "stale `resourceVersion` path"
+      ],
+      "forbidden_signals": [
+        "This is wrong",
+        "maybe bad"
+      ]
+    },
+    {
+      "id": "discussion-en-prior-art-boundary",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Let's open a new issue. #77 is kind of the same but old. PR #80 exists but is unrelated. The new failure is in the `mTLS` handshake path. We should say maintainers ignored it.",
+      "expected": "#77 reports the same timeout symptom, but it does not cover the `mTLS` handshake path. PR #80 changes retry backoff and does not appear to address the handshake failure.\n\nI would link both as prior art, then ask whether the `mTLS` path should be handled in this issue or folded into #77. I do not see evidence of maintainer rejection.",
+      "protected_literals": [
+        "#77",
+        "PR #80",
+        "`mTLS`"
+      ],
+      "required_signals": [
+        "prior art",
+        "does not cover",
+        "I do not see evidence"
+      ],
+      "forbidden_signals": [
+        "ignored",
+        "unrelated",
+        "new issue"
+      ]
+    },
+    {
+      "id": "discussion-en-flake-evidence-level",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "The e2e flake happened once in CI job `pull-karmada-e2e`. The rerun was green. Clearly the network is broken, and the green rerun proves it is safe to merge.",
+      "expected": "`pull-karmada-e2e` failed once and passed on rerun. That is E1/E2 evidence for nondeterminism, not a root cause.\n\nBefore calling it a network flake or using the rerun as merge evidence, link the failing log section, name the operation that timed out, and show whether the same failure pattern appears across more runs.",
+      "protected_literals": [
+        "`pull-karmada-e2e`"
+      ],
+      "required_signals": [
+        "not a root cause",
+        "failing log section",
+        "same failure pattern"
+      ],
+      "forbidden_signals": [
+        "Clearly",
+        "green rerun proves"
+      ]
+    },
+    {
+      "id": "summary-zh-role-and-locator",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "这周我推进了很多事情：跟了 #439 和 #440，写了 Karmada review，还处理 AgentCube。`feature/cert-mode-rotate` 也看了。整体进展不错，技术影响挺大。",
+      "expected": "本周完成：\n\n- AI Agent Book：跟进 PR #439 和 PR #440。PR #440 已合入；PR #439 等待 maintainer review。\n- Karmada：完成 cert rotation 相关 review，定位到 `feature/cert-mode-rotate` 分支的验证边界。\n- AgentCube：整理 issue/PR/review skill 规则，提取可复用的证据和 review 约束。\n\n风险：PR #439 的合入时间由 maintainer 决定，不能计入已完成结果。",
+      "protected_literals": [
+        "#439",
+        "#440",
+        "Karmada",
+        "AgentCube",
+        "`feature/cert-mode-rotate`"
+      ],
+      "required_signals": [
+        "PR #440 已合入",
+        "PR #439 等待 maintainer review",
+        "由 maintainer 决定"
+      ],
+      "forbidden_signals": [
+        "很多事情",
+        "整体进展不错",
+        "技术影响挺大"
+      ]
+    },
+    {
+      "id": "summary-zh-completion-vs-acceptance",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "我本周完成了 AI Agent Book PR #439，因为已经提交并且所有检查通过。Karmada #1262 也算完成，因为有人开了 PR #1263。下周继续看情况。",
+      "expected": "本周进展：\n\n- AI Agent Book PR #439：已提交并通过本地与 CI 检查；当前状态是等待 maintainer review，不应写成已合入或完成。\n- Karmada #1262：已有 PR #1263 覆盖同一问题，我没有继续实现；可作为候选任务关闭原因，不计入个人完成项。\n\n下周动作：继续跟进 PR #439 review 状态，并为 Karmada 选择未被现有 PR 覆盖的新任务。",
+      "protected_literals": [
+        "AI Agent Book PR #439",
+        "Karmada #1262",
+        "PR #1263"
+      ],
+      "required_signals": [
+        "等待 maintainer review",
+        "不计入个人完成项",
+        "未被现有 PR 覆盖"
+      ],
+      "forbidden_signals": [
+        "完成了 AI Agent Book PR #439",
+        "算完成",
+        "看情况"
+      ]
     }
   ]
 }

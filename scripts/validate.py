@@ -28,10 +28,12 @@ REQUIRED_FILES = {
     ROOT / "LICENSE",
     ROOT / "VERSION",
     ROOT / "docs" / "corpus-v1.md",
+    ROOT / "scripts" / "evaluate_model.py",
     SKILL_FILE,
     SKILL_DIR / "agents" / "openai.yaml",
     SKILL_DIR / "references" / "trust-and-policy.md",
     SKILL_DIR / "references" / "artifact-contracts.md",
+    SKILL_DIR / "references" / "engineering-summaries.md",
     SKILL_DIR / "references" / "bilingual-terminology.md",
     SKILL_DIR / "references" / "anti-patterns.md",
     SKILL_DIR / "references" / "field-evidence.md",
@@ -50,7 +52,7 @@ CASE_FIELDS = {
     "required_signals",
     "forbidden_signals",
 }
-ARTIFACTS = {"issue", "pull-request", "review-comment", "review-reply", "discussion"}
+ARTIFACTS = {"issue", "pull-request", "review-comment", "review-reply", "discussion", "engineering-summary"}
 MODES = {"rewrite", "audit"}
 POLICIES = {"allowed", "prohibited"}
 LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")

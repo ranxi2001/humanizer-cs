@@ -9,9 +9,14 @@ AI-writing signals are editing clues, not proof of authorship. Fix trust and rev
 | P0 | Severity drift | Suggestions become blockers or defects become nits | Preserve the author's technical intent and repository labels |
 | P0 | Policy laundering | AI-prohibited text is reframed as editing or translation | Stop without producing paste-ready text |
 | P0 | Terminology drift | Synonym variation changes APIs or normative meaning | Reuse the exact project term |
+| P0 | Acceptance drift | Submitted, open, or waiting-review work is described as merged, accepted, or completed | Separate reporter-owned completion from external decisions |
 | P1 | Vague finding | "This may cause issues" gives no reachable impact | Name trigger, path, consequence, and evidence |
 | P1 | Diff narration | A PR lists files instead of behavior | Describe old and new contract; let the diff show files |
+| P1 | Local report paste | A PR body or comment repeats full investigation notes | Use locators, validation, risks, and the reviewer entry point |
 | P1 | Template overfill | Empty sections and repeated summaries hide the decision | Keep required fields; remove sections that add no decision value when allowed |
+| P1 | Prior-art flattening | Related issues or PRs are called duplicate or unrelated without evidence | Name same symptom, same root cause, partial overlap, fixed, or superseded |
+| P1 | Flake shortcut | A green rerun is treated as root cause or merge proof | State nondeterminism and ask for logs, operation, pattern, or counterfactual |
+| P1 | Status fog | "Many things progressed" hides object, evidence, owner, or blocker | Use result/state plus project, locator, value/risk, and next owner |
 | P1 | Reviewer coercion | "Clearly", "obviously", or broad appeals replace reasoning | State the evidence and why the change is required |
 | P1 | Actor hiding | Passive voice obscures who writes, retries, deletes, or owns state | Name the component when ownership matters |
 | P1 | Unbounded claim | "Fixes performance" omits workload and method | Include measurement boundary or narrow the claim |
@@ -32,6 +37,7 @@ Do not rewrite solely because the text contains:
 - bullets, tables, headings, or templates that improve scanning;
 - hedging that accurately represents incomplete evidence;
 - short review comments whose context is visible in the referenced line;
+- status bullets that use exact locators and terse state words;
 - mixed Chinese and English required by source identifiers and community terminology;
 - courtesy consistent with the contributor's own voice.
 

@@ -4,7 +4,7 @@
 
 Trustworthy developer communication for AI-assisted open source.
 
-`humanizer-cs` revises GitHub issues, pull requests, code review comments, review replies, and maintainer discussions. It protects technical claims, verification boundaries, review severity, project terminology, and repository policy before it touches style.
+`humanizer-cs` revises GitHub issues, pull requests, code review comments, review replies, maintainer discussions, and engineering summaries. It protects technical claims, verification boundaries, review severity, status ownership, project terminology, and repository policy before it touches style.
 
 Here, `CS` means computer science and software engineering, not customer service.
 
@@ -18,6 +18,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - a pull request must describe the contract change, validation, and residual risk;
 - a review comment must make severity, trigger, impact, and evidence clear;
 - a review reply must answer the technical request without claiming unperformed work;
+- a status summary must distinguish local completion from maintainer acceptance or blocked ownership;
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
 - repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
 
@@ -29,7 +30,7 @@ The skill applies three gates in order:
 
 1. **Policy:** read the target project's current AI, disclosure, template, and contribution rules.
 2. **Technical truth:** freeze identifiers, evidence level, test results, severity, and uncertainty.
-3. **Communication:** fit the issue, PR, review, reply, or discussion contract and remove low-signal AI phrasing.
+3. **Communication:** fit the issue, PR, review, reply, discussion, or summary contract and remove low-signal AI phrasing.
 
 If project policy forbids AI assistance for the requested artifact, the skill stops without generating paste-ready text.
 
@@ -68,6 +69,7 @@ The runtime artifact is [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKI
 ```text
 Use $humanizer-cs to rewrite this PR body without changing its test claims.
 Use $humanizer-cs in audit mode on these review comments.
+Use $humanizer-cs to tighten this weekly status summary for my manager.
 Use $humanizer-cs to translate this issue to Chinese and preserve Kubernetes API terms.
 ```
 
@@ -76,6 +78,7 @@ The skill supports:
 - `rewrite`: return the revised artifact;
 - `audit`: report trust, reviewability, and style defects without rewriting;
 - English, Simplified Chinese, and mixed technical text;
+- engineering summaries and manager-facing status updates;
 - project templates and project-specific terminology;
 - policy-blocked output when AI assistance is not allowed.
 
@@ -85,6 +88,7 @@ The skill supports:
 skills/humanizer-cs/     Portable skill and on-demand references
 evals/cases.json         Bilingual artifact-level behavior cases
 scripts/validate.py      Dependency-free package and fixture validation
+scripts/evaluate_model.py Recorded model-output scoring
 tests/                   Validator tests
 docs/                    Research and design decisions
 research/corpus-v1/      Source index and de-identified derived features
@@ -99,6 +103,12 @@ make check
 ```
 
 Corpus refresh is optional and requires a read-only GitHub token; normal validation is offline and uses the checked-in derived snapshot.
+
+Recorded model-output scoring is available with:
+
+```bash
+make evaluate-model MODEL_OUTPUTS=/path/to/recorded-outputs.json
+```
 
 Contributors with Codex's `skill-creator` installed can also run `make validate-skill` for its additional format check.
 

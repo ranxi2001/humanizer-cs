@@ -4,7 +4,7 @@
 
 面向 AI 辅助开源协作的可信开发者沟通技能。
 
-`humanizer-cs` 用于修改 GitHub issue、PR 标题和正文、code review comment、review reply 以及维护者讨论。它先保护技术结论、验证边界、review 严重级别、项目术语和仓库政策，再处理语言风格。
+`humanizer-cs` 用于修改 GitHub issue、PR 标题和正文、code review comment、review reply、维护者讨论以及工程总结。它先保护技术结论、验证边界、review 严重级别、状态归属、项目术语和仓库政策，再处理语言风格。
 
 项目名中的 `CS` 指 computer science 和软件工程，不是 customer service。
 
@@ -18,6 +18,7 @@
 - PR 需要说明契约变化、验证结果和剩余风险；
 - review comment 需要明确严重级别、触发路径、影响和证据；
 - review reply 需要直接回答技术问题，不能暗示未完成的修改或测试；
+- 工程总结需要区分本地完成、maintainer 接受、外部阻塞和下一责任人；
 - 中英文转换需要保留标识符、规范性措辞、否定范围和项目统一术语；
 - 仓库可能允许 AI 生成代码，却禁止使用 AI 回复 review comment。
 
@@ -29,7 +30,7 @@
 
 1. **政策门：**读取目标项目当前的 AI、披露、模板和贡献规则。
 2. **技术事实门：**锁定标识符、证据等级、测试结果、严重级别和不确定性。
-3. **沟通门：**按照 issue、PR、review、reply 或 discussion 的协作契约组织内容，最后清理低信息量的 AI 表达。
+3. **沟通门：**按照 issue、PR、review、reply、discussion 或工程总结的协作契约组织内容，最后清理低信息量的 AI 表达。
 
 如果项目禁止在目标协作文本中使用 AI，技能会停止，不生成可直接粘贴到上游的候选文本。
 
@@ -68,10 +69,11 @@ cp -R skills/humanizer-cs /path/to/your/skills/
 ```text
 使用 $humanizer-cs 修改这个 PR 正文，不要改变测试结论。
 使用 $humanizer-cs 的 audit 模式检查这些 review comments。
+使用 $humanizer-cs 收紧这份给 manager 的周报总结。
 使用 $humanizer-cs 把这个 issue 翻译为中文，并保留 Kubernetes API 术语。
 ```
 
-第一版支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit 和 policy-blocked 三类结果。
+当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、工程总结和 manager-facing status update。
 
 ## 开发
 
@@ -82,6 +84,12 @@ make check
 ```
 
 刷新 corpus 是可选操作，需要只读 GitHub token；常规校验使用仓库内已提交的派生快照，可以离线运行。
+
+固定模型输出的离线评分入口：
+
+```bash
+make evaluate-model MODEL_OUTPUTS=/path/to/recorded-outputs.json
+```
 
 已经安装 Codex `skill-creator` 的开发者还可以运行 `make validate-skill`，执行额外的格式校验。
 

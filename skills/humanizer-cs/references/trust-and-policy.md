@@ -41,6 +41,23 @@ Use these labels internally:
 
 Do not silently promote a claim while rewriting. Preserve qualifications such as `may`, `appears`, `in this configuration`, `not reproduced`, and `not tested` when they carry evidence strength.
 
+## Reachability and value
+
+Before strengthening an issue, review, or discussion claim, identify:
+
+1. the actor or component that can trigger the path;
+2. the user, operator, maintainer, or reviewer decision affected;
+3. the evidence level for the mechanism and impact;
+4. the smallest next action the audience can take.
+
+Static source evidence can justify a question or risk hypothesis. A mock-only
+failure can justify a test-contract question. Do not call either a user-facing
+bug until a production path or supported contract is shown.
+
+For flakes, a green rerun supports nondeterminism only. It does not prove root
+cause, merge safety, or infrastructure ownership. Preserve the evidence level
+unless logs, code, and a producer-to-impact chain justify stronger wording.
+
 ## Protected literals
 
 Copy these exactly unless the user explicitly asks to correct them and the correction is independently verified:
@@ -63,6 +80,9 @@ Treat these as P0 defects:
 - a review preference is presented as a correctness requirement;
 - a project policy or required disclosure is omitted;
 - the text claims maintainer agreement, user impact, compatibility, or performance without evidence;
+- a green rerun is treated as a root cause or merge-safety proof;
+- a status summary reports submitted, open, or waiting-review work as merged,
+  accepted, or completed;
 - translation changes a normative requirement or technical term;
 - the rewrite impersonates a contributor or supplies a reply where AI assistance is forbidden.
 

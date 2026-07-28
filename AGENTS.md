@@ -2,7 +2,7 @@
 
 ## Purpose
 
-This repository owns a portable Agent Skill for trustworthy software-engineering communication. It targets issues, pull requests, code review comments, review replies, maintainer discussions, and restrained English-Chinese translation.
+This repository owns a portable Agent Skill for trustworthy software-engineering communication. It targets issues, pull requests, code review comments, review replies, maintainer discussions, engineering summaries, and restrained English-Chinese translation.
 
 ## Start
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0 - 2026-07-28
+
+- Add source-derived rules from AgentCube, Karmada, and Intern Week Mail for reachability, mock-only questions, prior-art boundaries, flake evidence levels, reviewer-index PR bodies, standalone review comments, and engineering summaries.
+- Add `engineering-summary` evaluation coverage for manager-facing status, completion versus acceptance, blockers, locators, and technical terms.
+- Add `scripts/evaluate_model.py` plus `make evaluate-model` for offline scoring of recorded model outputs against fixture signals.
+- Update runtime references, design documentation, README files, and UI metadata for the new summary artifact.
+
 ## 0.2.0 - 2026-07-24
 
 - Add a reproducible pre-2026 field corpus with 687 de-identified derived records from 88 public threads across eight mature open-source projects.

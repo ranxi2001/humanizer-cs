@@ -28,11 +28,18 @@ Inline comments already point to a diff location. For a local naming, syntax, do
 
 Review replies are incremental. State only the new decision, code change, evidence, or unresolved disagreement. Repeat a symbol, SHA, or command when it disambiguates the update, not to make the reply look standalone.
 
+Engineering summaries are status indexes. Use locators, exact states, blockers,
+and next owners; do not turn each row into a full task report.
+
 ### Calibrate intent without imposing syntax
 
 Use severity labels when the target project uses them or when a reader could otherwise mistake a blocker for a preference. Do not add `blocking:`, `nit:`, or `suggestion:` mechanically.
 
 Preserve legitimate questions and uncertainty. A direct question is more trustworthy than a fabricated finding when reachability or impact is not established.
+
+Preserve prior-art relationships. If another issue, PR, or discussion partially
+overlaps the current work, name the relationship and next useful action instead
+of rewriting it as either duplicate or unrelated.
 
 Courtesy is compatible with directness, but greetings and thanks are not required wrappers. Keep them when they carry relationship or acknowledgment value; remove them when they delay the only technical update.
 

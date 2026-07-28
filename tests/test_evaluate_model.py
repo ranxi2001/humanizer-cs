@@ -1,0 +1,79 @@
+from __future__ import annotations
+
+import copy
+import unittest
+
+from scripts.evaluate_model import load_cases, score_document, score_output
+from scripts.validate import CASES_FILE
+
+
+class ModelEvaluatorTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.cases = load_cases(CASES_FILE)
+        cls.first_case = next(iter(cls.cases.values()))
+
+    def test_accepts_expected_fixture_output(self) -> None:
+        result = score_output(self.first_case, self.first_case["expected"])
+
+        self.assertTrue(result.passed)
+
+    def test_rejects_missing_required_signal(self) -> None:
+        case = copy.deepcopy(self.first_case)
+        signal = case["required_signals"][0]
+        output = case["expected"].replace(signal, "less specific wording")
+
+        result = score_output(case, output)
+
+        self.assertFalse(result.passed)
+        self.assertTrue(any("lacks required signal" in error for error in result.errors))
+
+    def test_scores_recorded_document(self) -> None:
+        case_id = self.first_case["id"]
+        document = {
+            "schema_version": 1,
+            "model": "recorded-test-model",
+            "observed_at": "2026-07-28T00:00:00Z",
+            "prompt_revision": "humanizer-cs@0.3.0-test",
+            "outputs": {case_id: self.first_case["expected"]},
+        }
+
+        results, document_errors = score_document(
+            self.cases,
+            document,
+            selected_ids=[case_id],
+        )
+
+        self.assertEqual([], document_errors)
+        self.assertEqual(1, len(results))
+        self.assertTrue(results[0].passed)
+
+    def test_reports_missing_recorded_output(self) -> None:
+        document = {
+            "schema_version": 1,
+            "model": "recorded-test-model",
+            "observed_at": "2026-07-28T00:00:00Z",
+            "prompt_revision": "humanizer-cs@0.3.0-test",
+            "outputs": {},
+        }
+
+        results, document_errors = score_document(
+            self.cases,
+            document,
+            selected_ids=[self.first_case["id"]],
+        )
+
+        self.assertEqual([], document_errors)
+        self.assertEqual(("missing recorded output",), results[0].errors)
+
+    def test_recorded_document_requires_metadata(self) -> None:
+        document = {"outputs": {}}
+
+        _results, document_errors = score_document(self.cases, document, allow_missing=True)
+
+        self.assertTrue(any("schema_version" in error for error in document_errors))
+        self.assertTrue(any("model" in error for error in document_errors))
+
+
+if __name__ == "__main__":
+    unittest.main()
