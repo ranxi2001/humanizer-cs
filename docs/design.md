@@ -28,6 +28,9 @@ flowchart LR
 7. The skill does not simulate a named person or introduce fake human imperfections.
 8. Status summaries distinguish reporter-owned completion from external
    acceptance, maintainer timing, and blocked ownership.
+9. Chinese technical prose uses established terms and explicit referents; it
+   does not manufacture measurements, causes, or conclusions to complete a
+   rhetorical or tabular pattern.
 
 ## Context architecture
 
@@ -40,6 +43,7 @@ The always-loaded `SKILL.md` contains routing, gates, and the final audit. Detai
 | `engineering-summaries.md` | Weekly reports, manager-facing status, release summaries, internship updates |
 | `field-evidence.md` | Context-depth, label, or unfamiliar-project calibration |
 | `bilingual-terminology.md` | Chinese, translation, or mixed-language input |
+| `chinese-technical-prose.md` | Chinese research notes, experiment reports, incident summaries, status tables, or rhetorical technical prose |
 | `anti-patterns.md` | Audit mode or strongly templated prose |
 
 This keeps the common prompt compact while retaining enough precision for high-risk cases.
@@ -56,7 +60,7 @@ Each fixture records:
 
 The dependency-free validator checks package structure and deterministic fixture invariants. These checks do not prove model behavior.
 
-As of `0.3.0`, `scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, and audit labels. It does not require exact wording and does not prove future behavior for another model, prompt, or client.
+`scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, and audit labels. It does not require exact wording, detect every contradiction or fabrication, or prove future behavior for another model, prompt, or client. Version `0.4.0` adds Chinese technical-prose fixtures for terminology, explicit referents, neutral labels, measured relations, concise complete rows, required headings, and unknown-cause boundaries. Release evaluation still requires recorded outputs plus human review for factual equivalence and unsupported additions.
 
 The historical corpus is a separate evidence layer. It checks whether generic rules conflict with observed cross-project collaboration patterns, but it does not supply expected model outputs or treat frequency as quality.
 

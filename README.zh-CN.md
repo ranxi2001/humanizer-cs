@@ -73,7 +73,7 @@ cp -R skills/humanizer-cs /path/to/your/skills/
 使用 $humanizer-cs 把这个 issue 翻译为中文，并保留 Kubernetes API 术语。
 ```
 
-当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、工程总结和 manager-facing status update。
+当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、工程总结、manager-facing status update，以及中文研究记录、实验报告、故障总结和状态表格。
 
 ## 开发
 

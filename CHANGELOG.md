@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 - 2026-08-04
+
+- Add source-derived guidance for formal Chinese technical prose: established terminology, explicit referents, neutral labels, measured relations, concise table rows, and unknown-cause boundaries.
+- Add false-positive guards so these rules do not overwrite project-native terms, evidence-bearing contrasts, required templates, later confirmed causes, or naturally concise maintainer conversation.
+- Add evaluation fixtures for explicit referents, neutral experiment reporting, concise complete rows, required headings, and unresolved-cause handling. These deterministic fixtures validate signals; recorded model outputs still require separate scoring and human review.
+
 ## 0.3.0 - 2026-07-28
 
 - Add source-derived rules from AgentCube, Karmada, and Intern Week Mail for reachability, mock-only questions, prior-art boundaries, flake evidence levels, reviewer-index PR bodies, standalone review comments, and engineering summaries.

@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "model": "hermes-configured-default",
+  "observed_at": "2026-08-04T09:11:29Z",
+  "prompt_revision": "humanizer-cs@0.4.0-working-tree-installed",
+  "scope": "partial: seven zh-CN technical-prose cases added for 0.4.0",
+  "reproduce": "python3 scripts/evaluate_model.py --outputs evals/recorded-0.4.0-typical.json --allow-missing",
+  "human_review": "accepted with tolerant wording policy; factual and evidence boundaries remain mandatory",
+  "outputs": {
+    "summary-zh-neutral-technical-table": "项目术语表规定统一使用 checkpoint。\n\n## 已发现的问题\n\n| 问题 | 影响 |\n| --- | --- |\n| 多个任务的 Ray 使用同一端口 | 任务会随机中断，需要手动指定端口段 |\n| 两个任务重名 | checkpoint 会相互覆盖，且没有任何提示 |\n| 文档标注数量与实际数据不一致 | 文档记录为 22,752 组，实际只有 5,688 组；扩充任务未运行，原因尚未查明 |",
+    "discussion-zh-measured-relation": "实验记录：梯度对齐的三项检查结果均在噪声范围内，95% 置信区间与基线重叠；重合率与取值数量呈反向关系；24 步训练后正确率变化为 0.05。",
+    "issue-zh-unknown-cause-boundary": "两个同名任务的 checkpoint 会相互覆盖，且不会显示提示。原因尚未查明；该现象也可能与前文提到的截断有关。对照组包含随机选取的 32 个问题。",
+    "review-zh-preserves-project-term-and-contrast": "non-blocking：项目将这个状态命名为 `Ready`，而不是 `Running`。这里使用 `Running` 与 API 文档不一致。",
+    "summary-zh-keeps-complete-short-row": "## 实验设置\n\n- 对照组包含随机选取的 32 个问题。\n- 无需为保持条目形式完整而补充未经验证的方案关系或结论。",
+    "pr-zh-preserves-required-heading": "#### What this PR does / why we need it:\n\n实现 `Ready` 状态同步。\n\n测试未运行。",
+    "issue-zh-keeps-later-confirmed-cause": "任务最初表现为随机失败，原因未查明。后续通过端口日志复现并确认：两个 Ray 任务绑定同一端口时，第二个任务会退出。"
+  }
+}

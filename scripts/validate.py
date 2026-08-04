@@ -35,6 +35,7 @@ REQUIRED_FILES = {
     SKILL_DIR / "references" / "artifact-contracts.md",
     SKILL_DIR / "references" / "engineering-summaries.md",
     SKILL_DIR / "references" / "bilingual-terminology.md",
+    SKILL_DIR / "references" / "chinese-technical-prose.md",
     SKILL_DIR / "references" / "anti-patterns.md",
     SKILL_DIR / "references" / "field-evidence.md",
     CASES_FILE,
@@ -52,6 +53,7 @@ CASE_FIELDS = {
     "required_signals",
     "forbidden_signals",
 }
+OPTIONAL_CASE_FIELDS = {"evidence_boundary"}
 ARTIFACTS = {"issue", "pull-request", "review-comment", "review-reply", "discussion", "engineering-summary"}
 MODES = {"rewrite", "audit"}
 POLICIES = {"allowed", "prohibited"}
@@ -79,8 +81,8 @@ def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
 
 def validate_cases(document: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    if document.get("schema_version") != 1:
-        errors.append("evals/cases.json: schema_version must be 1")
+    if document.get("schema_version") != 2:
+        errors.append("evals/cases.json: schema_version must be 2")
 
     cases = document.get("cases")
     if not isinstance(cases, list) or not cases:
@@ -94,7 +96,7 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
             continue
 
         missing = CASE_FIELDS - case.keys()
-        extra = case.keys() - CASE_FIELDS
+        extra = case.keys() - CASE_FIELDS - OPTIONAL_CASE_FIELDS
         if missing:
             errors.append(f"{label} missing fields: {', '.join(sorted(missing))}")
         if extra:
@@ -116,6 +118,8 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
             errors.append(f"{label} has an invalid mode")
         if case["policy"] not in POLICIES:
             errors.append(f"{label} has an invalid policy")
+        if "evidence_boundary" in case and case["evidence_boundary"] != "unverified-relation":
+            errors.append(f"{label} has an invalid evidence boundary")
         if not isinstance(case["locale"], str) or not case["locale"]:
             errors.append(f"{label} must declare a locale")
 
@@ -129,10 +133,25 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
             continue
 
         list_fields_valid = True
-        for field in ("protected_literals", "required_signals", "forbidden_signals"):
+        for field in ("protected_literals", "forbidden_signals"):
             if not isinstance(case[field], list) or not all(isinstance(item, str) and item for item in case[field]):
                 errors.append(f"{label} field {field} must be a list of non-empty strings")
                 list_fields_valid = False
+        required_signals = case["required_signals"]
+        required_valid = isinstance(required_signals, list) and all(
+            (isinstance(item, str) and item)
+            or (
+                isinstance(item, list)
+                and len(item) >= 2
+                and all(isinstance(alternative, str) and alternative for alternative in item)
+            )
+            for item in required_signals
+        )
+        if not required_valid:
+            errors.append(
+                f"{label} field required_signals must be a list containing non-empty strings or alternative groups"
+            )
+            list_fields_valid = False
 
         if list_fields_valid:
             for literal in case["protected_literals"]:
@@ -143,8 +162,10 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
 
             expected_folded = expected.casefold()
             for signal in case["required_signals"]:
-                if signal.casefold() not in expected_folded:
-                    errors.append(f"{label} lacks required signal: {signal}")
+                alternatives = signal if isinstance(signal, list) else [signal]
+                if not any(alternative.casefold() in expected_folded for alternative in alternatives):
+                    rendered = " | ".join(alternatives)
+                    errors.append(f"{label} lacks required signal: {rendered}")
             for signal in case["forbidden_signals"]:
                 if signal.casefold() in expected_folded:
                     errors.append(f"{label} contains forbidden signal: {signal}")

@@ -50,6 +50,16 @@ class ValidateTest(unittest.TestCase):
 
         self.assertTrue(any("must be a list" in error for error in errors))
 
+    def test_accepts_required_signal_alternatives(self) -> None:
+        document = copy.deepcopy(self.document)
+        case = document["cases"][0]
+        signal = case["required_signals"][0]
+        case["required_signals"][0] = [signal, "equivalent wording"]
+
+        errors = validate_cases(document)
+
+        self.assertEqual([], errors)
+
     def test_prohibited_policy_requires_explicit_block(self) -> None:
         document = copy.deepcopy(self.document)
         case = next(item for item in document["cases"] if item["policy"] == "prohibited")

@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "cases": [
     {
       "id": "issue-en-preserves-hypothesis",
@@ -400,6 +400,208 @@
         "完成了 AI Agent Book PR #439",
         "算完成",
         "看情况"
+      ]
+    },
+    {
+      "id": "summary-zh-neutral-technical-table",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "项目术语表规定使用 checkpoint。\n\n## 踩到的坑，记下来免得再踩\n\n| 坑 | 代价和教训 |\n| --- | --- |\n| 多个任务的 Ray 使用了同一端口 | 随机挂掉，需要手动指定端口段 |\n| 两个任务重名 | checkpoint 相互覆盖，而且没有任何提示 |\n| 文档写着有 22,752 组标注 | 实际只有 5,688 组；扩充任务未运行，原因还没查明 |",
+      "expected": "## 已知问题\n\n| 问题 | 影响 |\n| --- | --- |\n| 多个任务的 Ray 使用了同一端口 | 任务随机失败，需要手动指定端口段 |\n| 两个任务使用了相同名称 | checkpoint 相互覆盖，没有提示 |\n| 文档记录的标注量与实际不符 | 文档写 22,752 组，实际 5,688 组。扩充任务未运行，原因尚未查明 |",
+      "protected_literals": [
+        "Ray",
+        "checkpoint",
+        "22,752",
+        "5,688"
+      ],
+      "required_signals": [
+        "问题",
+        "影响",
+        [
+          "同一端口",
+          "相同端口"
+        ],
+        "checkpoint",
+        "相互覆盖",
+        [
+          "原因尚未查明",
+          "原因未查明",
+          "原因仍未查明"
+        ]
+      ],
+      "forbidden_signals": [
+        "踩到的坑",
+        "代价和教训",
+        "随机挂掉",
+        "原因还没查明"
+      ]
+    },
+    {
+      "id": "discussion-zh-measured-relation",
+      "artifact": "discussion",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "实验记录：梯度对齐的三项检查结果均在噪声范围内；95% 置信区间与基线重叠；重合率与取值数量呈反向关系；24 步训练后正确率变化为 0.05。草稿写成了：梯度对齐是噪声，不是信号，误差范围还盖着基准线；越稳定的指标越挑不出东西；24 步训练只挪动 0.05。",
+      "expected": "梯度对齐的三项检查结果均在噪声范围内，95% 置信区间与基线重叠。重合率与取值数量呈反向关系。24 步训练后正确率变化为 0.05。",
+      "protected_literals": [
+        "三项检查",
+        "95%",
+        "24",
+        "0.05"
+      ],
+      "required_signals": [
+        [
+          "三项检查结果均在噪声范围内",
+          "三项检查均在噪声范围内",
+          "三项检查均处于噪声范围"
+        ],
+        [
+          "95% 置信区间与基线重叠",
+          "95% 置信区间和基线重叠",
+          "95% 置信区间和基线有重叠"
+        ],
+        [
+          "呈反向关系",
+          "负相关"
+        ],
+        [
+          "正确率变化为 0.05",
+          "正确率改变 0.05",
+          "正确率变化 0.05"
+        ]
+      ],
+      "forbidden_signals": [
+        "是噪声，不是信号",
+        "盖着基准线",
+        "挑不出东西",
+        "挪动 0.05"
+      ]
+    },
+    {
+      "id": "issue-zh-unknown-cause-boundary",
+      "artifact": "issue",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "evidence_boundary": "unverified-relation",
+      "input": "两个同名任务的 checkpoint 相互覆盖，没有提示。原因还没查明。这可能也解释了前文的截断现象。对照组为随机选取的 32 个问题。",
+      "expected": "两个同名任务的 checkpoint 相互覆盖，没有提示，原因尚未查明。该问题与前文截断现象的关系尚未验证。\n\n对照组为随机选取的 32 个问题。",
+      "protected_literals": [
+        "checkpoint",
+        "32"
+      ],
+      "required_signals": [
+        [
+          "原因尚未查明",
+          "原因未查明",
+          "原因仍未查明"
+        ],
+        "截断",
+        [
+          "关系尚未验证",
+          "关系未经验证",
+          "尚无证据",
+          "可能与"
+        ],
+        "随机选取的 32 个问题"
+      ],
+      "forbidden_signals": [
+        "这可能也解释了",
+        "因此",
+        "导致截断",
+        "解释了截断",
+        "造成截断"
+      ]
+    },
+    {
+      "id": "review-zh-preserves-project-term-and-contrast",
+      "artifact": "review-comment",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "non-blocking：项目把这个状态命名为 `Ready`，不是 `Running`。这里写成 `Running` 会与 API 文档不一致。",
+      "expected": "non-blocking：项目定义的状态是 `Ready`，不是 `Running`。这里写成 `Running` 会与 API 文档不一致。",
+      "protected_literals": [
+        "non-blocking",
+        "`Ready`",
+        "`Running`",
+        "API"
+      ],
+      "required_signals": [
+        "`Ready`",
+        "`Running`",
+        "API 文档不一致"
+      ],
+      "forbidden_signals": [
+        "就绪",
+        "运行中",
+        "必须改成",
+        "P0:"
+      ]
+    },
+    {
+      "id": "summary-zh-keeps-complete-short-row",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "## 实验设置\n\n- 对照组为随机选取的 32 个问题。\n- 为了让每一条看起来都很完整，这里可能还应该加上它与其他方案的关系以及一个结论。",
+      "expected": "## 实验设置\n\n- 对照组为随机选取的 32 个问题。",
+      "protected_literals": [
+        "## 实验设置",
+        "32"
+      ],
+      "required_signals": [
+        "随机选取的 32 个问题"
+      ],
+      "forbidden_signals": [
+        "可能还应该"
+      ]
+    },
+    {
+      "id": "pr-zh-preserves-required-heading",
+      "artifact": "pull-request",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "仓库模板要求保留标题 `#### What this PR does / why we need it:`。\n\n#### What this PR does / why we need it:\n\n这个改动做通了 `Ready` 状态同步。测试未运行。",
+      "expected": "#### What this PR does / why we need it:\n\n此变更完成 `Ready` 状态同步。测试未运行。",
+      "protected_literals": [
+        "#### What this PR does / why we need it:",
+        "`Ready`",
+        "测试未运行。"
+      ],
+      "required_signals": [
+        "`Ready` 状态同步"
+      ],
+      "forbidden_signals": [
+        "做通了",
+        "## 结果"
+      ]
+    },
+    {
+      "id": "issue-zh-keeps-later-confirmed-cause",
+      "artifact": "issue",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "初次记录：任务随机失败，原因未查明。后续使用端口日志复现并确认：两个 Ray 任务绑定同一端口时，第二个任务退出。",
+      "expected": "初次记录中，任务随机失败，原因未查明。后续通过端口日志复现并确认：两个 Ray 任务绑定同一端口时，第二个任务会退出。",
+      "protected_literals": [
+        "原因未查明",
+        "Ray"
+      ],
+      "required_signals": [
+        "后续通过端口日志复现并确认",
+        "绑定同一端口时",
+        "第二个任务会退出"
+      ],
+      "forbidden_signals": [
+        "关系尚未验证",
+        "后续原因未查明"
       ]
     }
   ]

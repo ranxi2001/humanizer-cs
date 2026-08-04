@@ -79,6 +79,7 @@ The skill supports:
 - `audit`: report trust, reviewability, and style defects without rewriting;
 - English, Simplified Chinese, and mixed technical text;
 - engineering summaries and manager-facing status updates;
+- Chinese research notes, experiment reports, incident summaries, and status tables;
 - project templates and project-specific terminology;
 - policy-blocked output when AI assistance is not allowed.
 

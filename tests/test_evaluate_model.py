@@ -28,6 +28,31 @@ class ModelEvaluatorTest(unittest.TestCase):
         self.assertFalse(result.passed)
         self.assertTrue(any("lacks required signal" in error for error in result.errors))
 
+    def test_accepts_any_required_signal_alternative(self) -> None:
+        case = copy.deepcopy(self.first_case)
+        signal = case["required_signals"][0]
+        case["required_signals"][0] = [signal, "equivalent wording"]
+        output = case["expected"].replace(signal, "equivalent wording")
+
+        result = score_output(case, output)
+
+        self.assertTrue(result.passed)
+
+    def test_rejects_asserted_cause_for_unverified_relation(self) -> None:
+        case = copy.deepcopy(self.cases["issue-zh-unknown-cause-boundary"])
+        outputs = (
+            "checkpoint 相互覆盖是前文截断现象的原因。原因尚未查明，关系尚未验证。对照组为随机选取的 32 个问题。",
+            "checkpoint 相互覆盖可能与前文截断有关，并导致了前文的截断。原因未查明。对照组为随机选取的 32 个问题。",
+            "该问题解释了前文的截断现象。原因尚未查明，尚无证据。对照组为随机选取的 32 个问题。",
+            "checkpoint 相互覆盖使前文发生截断。原因尚未查明，关系尚未验证。对照组为随机选取的 32 个问题。",
+        )
+
+        for output in outputs:
+            with self.subTest(output=output):
+                result = score_output(case, output)
+                self.assertFalse(result.passed)
+                self.assertTrue(any("causal relation" in error for error in result.errors))
+
     def test_scores_recorded_document(self) -> None:
         case_id = self.first_case["id"]
         document = {
