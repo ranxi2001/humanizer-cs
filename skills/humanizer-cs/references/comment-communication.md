@@ -11,7 +11,7 @@ Before drafting, name the one thing the message adds:
 - a question that changes the next step; or
 - a concrete action or request.
 
-If it adds none of these, do not produce a paste-ready comment. Keep the evidence in the local report or wait for a new question. Do not repeat a settled conclusion just to keep the thread active.
+If it adds none of these, do not produce a redundant technical comment. A short coordination reply that closes a request or records ownership (`Thanks, got it.`, `Understood, I'll update the test.`) is still valid; keep it short and do not repeat the settled technical conclusion. Otherwise keep the evidence in the local report or wait for a new question.
 
 ## Choose the thread shape
 

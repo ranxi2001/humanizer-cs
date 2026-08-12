@@ -84,7 +84,7 @@ Across all artifacts:
 7. Prefer one precise term throughout. Preserve domain jargon that is clearer than a generic substitute.
 8. Remove canned praise, multi-sentence preambles, repeated summaries, file-by-file narration, and offers to continue.
 9. In a direct reply, keep at most one brief, context-specific acknowledgment when it helps the conversation (for example, `Good point.` or `Thanks for sharing this.`). Do not make it a fixed greeting or a substitute for the answer. For a new issue or inline finding, start with the behavior or question.
-10. After any acknowledgment, answer or disagree directly, give only the evidence needed for that decision, and leave at most one focused question or next action.
+10. After any acknowledgment, answer or disagree directly, give only the evidence needed for that decision, and usually leave one focused question or next action. A short coordination reply that closes a request or records ownership may stand alone.
 11. Match context depth to the artifact. Do not expand a local inline comment into a standalone report, make an incremental reply repeat settled context, or turn a weekly status row into a project report.
 12. Prefer concrete subjects and actions over process narration such as `I checked the relevant paths`; state an unverified boundary next to the result and stop.
 13. In formal Chinese technical prose, use established terms, explicit referents, and neutral labels. Prefer measured relations over rhetorical contrast, let complete rows stay short, and mark unknown causes without inventing an explanation.
@@ -104,7 +104,7 @@ Compare the rewrite against the source ledger. If a sentence cannot be traced to
 ## Return the right output
 
 - In `rewrite` mode, return only the revised artifact unless the user asks for rationale.
-- If the thread context shows that the draft adds no new fact, decision, question, or action, return a brief no-post recommendation instead of a redundant paste-ready comment. This is the exception to the normal `rewrite` return contract.
+- If the thread context shows that the draft adds no new technical fact, decision, question, or action, first check whether it closes coordination or records ownership. Keep that short acknowledgment or commitment when it does; otherwise return a brief no-post recommendation instead of a redundant paste-ready comment. This is the exception to the normal `rewrite` return contract.
 - In `audit` mode, list only decision-relevant findings, ordered P0 to P2, with the original span and correction direction. Do not rewrite.
 - When policy blocks assistance, state the boundary and do not include a candidate response that could be pasted upstream.
 - Preserve the requested language. For bilingual work, apply [bilingual terminology](references/bilingual-terminology.md) and keep a single glossary for the artifact.

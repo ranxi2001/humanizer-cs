@@ -365,7 +365,10 @@
         "`go test ./pkg/controller/...`"
       ],
       "required_signals": [
-        "Thanks for sharing this.",
+        [
+          "Good point.",
+          "Thanks for sharing this."
+        ],
         "does not cover",
         "Does that match your read?"
       ],
@@ -461,6 +464,27 @@
       "forbidden_signals": [
         "full reproduction and conclusion",
         "Please draft another comment"
+      ]
+    },
+    {
+      "id": "reply-en-coordination-closure",
+      "artifact": "review-reply",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "The reviewer asked me to add a regression test for `TestRetryOnTimeout`. Thank you so much for the valuable feedback! I will take care of it and provide a comprehensive update soon.",
+      "expected": "Understood, I'll add the regression test in `TestRetryOnTimeout`.",
+      "protected_literals": [
+        "`TestRetryOnTimeout`"
+      ],
+      "required_signals": [
+        "Understood",
+        "add the regression test"
+      ],
+      "forbidden_signals": [
+        "Thank you so much",
+        "valuable feedback",
+        "comprehensive update"
       ]
     },
     {
