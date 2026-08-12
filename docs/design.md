@@ -37,6 +37,7 @@ The always-loaded `SKILL.md` contains routing, gates, and the final audit. Detai
 | --- | --- |
 | `trust-and-policy.md` | Always |
 | `artifact-contracts.md` | Always; select one artifact section |
+| `comment-communication.md` | Review comments, replies, and discussions; thread cadence and the no-post gate |
 | `engineering-summaries.md` | Weekly reports, manager-facing status, release summaries, internship updates |
 | `field-evidence.md` | Context-depth, label, or unfamiliar-project calibration |
 | `bilingual-terminology.md` | Chinese, translation, or mixed-language input |

@@ -18,6 +18,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - a pull request must describe the contract change, validation, and residual risk;
 - a review comment must make severity, trigger, impact, and evidence clear;
 - a review reply must answer the technical request without claiming unperformed work;
+- a discussion reply should add one useful fact, decision, question, or action instead of replaying the thread;
 - a status summary must distinguish local completion from maintainer acceptance or blocked ownership;
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
 - repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
@@ -80,6 +81,7 @@ The skill supports:
 - English, Simplified Chinese, and mixed technical text;
 - engineering summaries and manager-facing status updates;
 - project templates and project-specific terminology;
+- incremental comments and replies with an explicit no-post gate;
 - policy-blocked output when AI assistance is not allowed.
 
 ## Repository layout

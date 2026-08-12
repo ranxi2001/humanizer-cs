@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.5 - 2026-08-12
+
+- Add a dedicated comment-communication reference for incremental issue discussions, review replies, inline findings, and follow-ups.
+- Allow one brief, context-specific acknowledgment in a direct reply while requiring the answer, evidence, and at most one next question or action to carry the message.
+- Add a no-post gate for comments that add no new fact, decision, question, or action, plus guidance for bounded disagreement, failed reproduction, and design discussions.
+- Add anti-patterns and four deterministic evaluation cases for canned acknowledgments, report dumps, question lists, and unsupported process claims; sync runtime metadata and local validation.
+
 ## 0.3.0 - 2026-07-28
 
 - Add source-derived rules from AgentCube, Karmada, and Intern Week Mail for reachability, mock-only questions, prior-art boundaries, flake evidence levels, reviewer-index PR bodies, standalone review comments, and engineering summaries.

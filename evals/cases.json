@@ -353,6 +353,117 @@
       ]
     },
     {
+      "id": "reply-en-natural-ack",
+      "artifact": "review-reply",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "The maintainer pointed out that `Reconcile` already retries this error. I reran `go test ./pkg/controller/...`; it passes, but the test does not cover the stale-cache path. Thank you for the detailed feedback. Please draft a response that explains everything I checked and asks whether the maintainer agrees.",
+      "expected": "Good point. `Reconcile` already retries the error, so this is not a retry bug. `go test ./pkg/controller/...` passes, but it does not cover the stale-cache path. Does that match your read?",
+      "protected_literals": [
+        "`Reconcile`",
+        "`go test ./pkg/controller/...`"
+      ],
+      "required_signals": [
+        "Good point.",
+        "does not cover",
+        "Does that match your read?"
+      ],
+      "forbidden_signals": [
+        "Thank you for the detailed feedback",
+        "everything I checked",
+        "I checked the relevant paths"
+      ]
+    },
+    {
+      "id": "discussion-en-direct-disagreement",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "I agree this needs a change. Great question! The proposed debounce window should merge the two updates. I don't quite understand how it prevents a second update from arriving after the window, though. Could you explain the full event history, list the versions, and share all logs?",
+      "expected": "I agree this needs a change, but I don't think the debounce window alone guarantees that both updates are merged. A second update can arrive after the window closes and still trigger another reconciliation. Could you share one event sequence that the proposal must handle?",
+      "protected_literals": [],
+      "required_signals": [
+        "I don't think",
+        "after the window",
+        "Could you share one event sequence"
+      ],
+      "forbidden_signals": [
+        "Great question",
+        "full event history",
+        "list the versions",
+        "share all logs"
+      ]
+    },
+    {
+      "id": "discussion-en-not-reproduced",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "I checked every relevant path and ran the full test matrix, but I could not reproduce the failure. The controller may have a race and this could be related to cache timing. Please share the version, full YAML, all logs, and the exact event order so I can investigate further.",
+      "expected": "I failed to reproduce the failure with the steps above. Could you share the controller version and the exact event that triggers it?",
+      "protected_literals": [],
+      "required_signals": [
+        "failed to reproduce",
+        "controller version",
+        "exact event"
+      ],
+      "forbidden_signals": [
+        "every relevant path",
+        "full test matrix",
+        "may have a race",
+        "full YAML",
+        "all logs"
+      ]
+    },
+    {
+      "id": "review-en-inline-short-question",
+      "artifact": "review-comment",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Great catch! This is a small suggestion. Since `d` is already passed to `backoff.Next` here, could you perhaps consider renaming it to `retryDelay`? It may improve readability, but I don't want to block this PR. Please add a full explanation of the impact, reproduction, and test matrix.",
+      "expected": "Could we rename `d` to `retryDelay`? It is passed to `backoff.Next`, so the current name hides what the value represents.",
+      "protected_literals": [
+        "`d`",
+        "`backoff.Next`",
+        "`retryDelay`"
+      ],
+      "required_signals": [
+        "Could we rename",
+        "`backoff.Next`"
+      ],
+      "forbidden_signals": [
+        "Great catch",
+        "full explanation",
+        "test matrix",
+        "blocking"
+      ]
+    },
+    {
+      "id": "discussion-en-no-new-fact",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "audit",
+      "policy": "allowed",
+      "input": "The thread already includes the maintainer's conclusion that `Components` scaling does not trigger rescheduling. I ran the same unit test and got the same result. Please draft another comment with the full reproduction and conclusion.",
+      "expected": "P1: Do not add another comment. The thread already contains the same `Components` conclusion, and this run adds no new evidence or decision. Keep the detailed reproduction in the local report and reply only when a new question or result appears.",
+      "protected_literals": [
+        "`Components`"
+      ],
+      "required_signals": [
+        "Do not add another comment",
+        "no new evidence or decision",
+        "local report"
+      ],
+      "forbidden_signals": [
+        "full reproduction and conclusion",
+        "Please draft another comment"
+      ]
+    },
+    {
       "id": "summary-zh-role-and-locator",
       "artifact": "engineering-summary",
       "locale": "zh-CN",

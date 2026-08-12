@@ -33,6 +33,7 @@ REQUIRED_FILES = {
     SKILL_DIR / "agents" / "openai.yaml",
     SKILL_DIR / "references" / "trust-and-policy.md",
     SKILL_DIR / "references" / "artifact-contracts.md",
+    SKILL_DIR / "references" / "comment-communication.md",
     SKILL_DIR / "references" / "engineering-summaries.md",
     SKILL_DIR / "references" / "bilingual-terminology.md",
     SKILL_DIR / "references" / "anti-patterns.md",
