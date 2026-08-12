@@ -10,14 +10,19 @@ from pathlib import Path
 from typing import Any
 
 if __package__:
+    from .build_runtime_manifest import build_manifest
     from .corpus import validate_bundle
 else:
+    from build_runtime_manifest import build_manifest
     from corpus import validate_bundle
 
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILL_DIR = ROOT / "skills" / "humanizer-cs"
 SKILL_FILE = SKILL_DIR / "SKILL.md"
+ROOT_VERSION_FILE = ROOT / "VERSION"
+RUNTIME_VERSION_FILE = SKILL_DIR / "VERSION"
+RUNTIME_MANIFEST_FILE = SKILL_DIR / "manifest.json"
 CASES_FILE = ROOT / "evals" / "cases.json"
 CORPUS_DIR = ROOT / "research" / "corpus-v1"
 CORPUS_FILES = tuple(CORPUS_DIR / name for name in ("sources.json", "records.json", "summary.json"))
@@ -26,11 +31,16 @@ REQUIRED_FILES = {
     ROOT / "README.md",
     ROOT / "README.zh-CN.md",
     ROOT / "LICENSE",
-    ROOT / "VERSION",
+    ROOT_VERSION_FILE,
     ROOT / "docs" / "corpus-v1.md",
+    ROOT / "scripts" / "build_runtime_manifest.py",
     ROOT / "scripts" / "evaluate_model.py",
     SKILL_FILE,
+    SKILL_DIR / "LICENSE",
+    RUNTIME_VERSION_FILE,
+    RUNTIME_MANIFEST_FILE,
     SKILL_DIR / "agents" / "openai.yaml",
+    SKILL_DIR / "scripts" / "update.py",
     SKILL_DIR / "references" / "trust-and-policy.md",
     SKILL_DIR / "references" / "artifact-contracts.md",
     SKILL_DIR / "references" / "comment-communication.md",
@@ -240,9 +250,22 @@ def validate_repository() -> list[str]:
             if not body.strip():
                 errors.append("SKILL.md body is empty")
 
-    version_file = ROOT / "VERSION"
-    if version_file.is_file() and not re.fullmatch(r"\d+\.\d+\.\d+\n?", version_file.read_text(encoding="utf-8")):
-        errors.append("VERSION must contain a semantic version")
+    version_pattern = re.compile(r"\d+\.\d+\.\d+\n?")
+    for version_file in (ROOT_VERSION_FILE, RUNTIME_VERSION_FILE):
+        if version_file.is_file() and not version_pattern.fullmatch(version_file.read_text(encoding="utf-8")):
+            errors.append(f"{version_file.relative_to(ROOT)} must contain a semantic version")
+    if ROOT_VERSION_FILE.is_file() and RUNTIME_VERSION_FILE.is_file():
+        if ROOT_VERSION_FILE.read_text(encoding="utf-8") != RUNTIME_VERSION_FILE.read_text(encoding="utf-8"):
+            errors.append("root and runtime VERSION files disagree")
+
+    if RUNTIME_MANIFEST_FILE.is_file():
+        try:
+            runtime_manifest = json.loads(RUNTIME_MANIFEST_FILE.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            errors.append(f"skills/humanizer-cs/manifest.json: invalid JSON: {exc}")
+        else:
+            if runtime_manifest != build_manifest():
+                errors.append("skills/humanizer-cs/manifest.json is stale; run make manifest")
 
     openai_yaml = SKILL_DIR / "agents" / "openai.yaml"
     if openai_yaml.is_file() and "$humanizer-cs" not in openai_yaml.read_text(encoding="utf-8"):

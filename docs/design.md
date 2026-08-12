@@ -31,6 +31,9 @@ flowchart LR
 9. Chinese technical prose uses established terms and explicit referents; it
    does not manufacture measurements, causes, or conclusions to complete a
    rhetorical or tabular pattern.
+10. Release checks are read-only and non-blocking. An upgrade requires explicit
+    confirmation of the exact release, refuses local drift, validates both
+    runtime manifests, and retains a recoverable backup.
 
 ## Context architecture
 
@@ -70,3 +73,13 @@ On 2026-07-24, two isolated fresh-context manual forward tests exercised the cor
 ## Release boundary
 
 The source repository is public. Pushing a branch, publishing a release, submitting to a skill directory, or announcing the project remain separate external actions that require an exact review of target, text, diff, tests, recorded model-evaluation status, and residual risks.
+
+The runtime updater is intentionally narrower than a package manager. Agent
+Skills has no portable startup hook, so `v0.4.6` checks only when the skill is
+invoked and tool execution is available. The checker caches success for 24
+hours, considers only stable `vX.Y.Z` releases, and does not block communication
+work when GitHub is unavailable. The installer binds user confirmation to a
+release ID, tag, and resolved commit, downloads that commit from the fixed
+repository, rejects unsafe archive entries and local drift, then swaps the
+validated directory while retaining the previous version. This protects
+reproducibility over HTTPS but is not an independent publisher signature.

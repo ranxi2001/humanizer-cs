@@ -54,7 +54,7 @@ The rewrite is more human because its judgment is inspectable, not because it co
 Agent Skills clients can install it with:
 
 ```bash
-npx skills add ranxi2001/humanizer-cs
+npx skills add ranxi2001/humanizer-cs --copy
 ```
 
 Manual installation uses the standard skill directory:
@@ -63,7 +63,31 @@ Manual installation uses the standard skill directory:
 cp -R skills/humanizer-cs /path/to/your/skills/
 ```
 
-The runtime artifact is [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKILL.md). It follows the open Agent Skills directory format and has no runtime dependencies or network calls.
+The runtime artifact is [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKILL.md). It follows the open Agent Skills directory format. Rewriting and auditing remain local and make no network calls. The optional updater uses Python 3.10 or newer and contacts only the GitHub API and codeload endpoints for `ranxi2001/humanizer-cs`.
+
+### Update checks
+
+Starting with `v0.4.6`, the installed skill can check for stable GitHub Releases when it is used. A successful check is cached outside the skill directory for 24 hours. It never installs an update by itself: the agent reports the exact tag and commit, then waits for explicit user confirmation before replacing any files.
+
+Installations from `v0.4.5` or earlier do not contain the updater and need one manual reinstall to enter this update path:
+
+```bash
+mv /path/to/your/skills/humanizer-cs /path/to/your/skills/humanizer-cs-v0.4.5.backup
+npx skills add ranxi2001/humanizer-cs --global --skill humanizer-cs --copy
+```
+
+Adapt the path to the actual installation. The move preserves the old version because the `skills` CLI has no overwrite flag; select the intended agent when prompted. Users of another installer can move the directory the same way and then repeat their original install command.
+
+The bundled updater can also be run directly:
+
+```bash
+python3 /path/to/humanizer-cs/scripts/update.py check --force --json
+python3 /path/to/humanizer-cs/scripts/update.py upgrade \
+  --version v0.4.7 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --confirm CONFIRMATION_KEY_FROM_CHECK
+```
+
+Run `upgrade` from outside the installed skill directory. The command accepts only the release ID, commit, and confirmation key returned by the check that the user approved; do not replace them with values from a later check. It validates the installed manifest, downloads the confirmed commit into a staging directory, validates the new manifest, and keeps the previous installation as a backup. Local modifications cause the upgrade to stop instead of being overwritten. Set `HUMANIZER_CS_NO_UPDATE_CHECK=1` to disable passive checks. No telemetry or local content is sent.
 
 ## Use
 

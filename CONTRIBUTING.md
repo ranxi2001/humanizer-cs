@@ -8,7 +8,8 @@ Contributions should improve developer trust or reduce reviewer effort without f
 2. Explain whether the change protects trust, reviewability, or style.
 3. Check current primary guidance when the change depends on a repository policy or terminology standard.
 4. Add a focused fixture to `evals/cases.json`.
-5. Run `make check`.
+5. Run `make manifest` when any file under `skills/humanizer-cs/` changes.
+6. Run `make check`.
 
 Changes to P0 trust rules need a counterexample showing why the previous rule was insufficient and a false-positive guard showing where the new rule must not apply.
 

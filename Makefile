@@ -2,10 +2,13 @@ PYTHON ?= python3
 CODEX_HOME ?= $(HOME)/.codex
 SKILL_VALIDATOR ?= $(CODEX_HOME)/skills/.system/skill-creator/scripts/quick_validate.py
 
-.PHONY: test validate validate-skill evaluate-model corpus check
+.PHONY: test manifest validate validate-skill evaluate-model corpus check
 
 test:
 	$(PYTHON) -m unittest discover -s tests -v
+
+manifest:
+	$(PYTHON) scripts/build_runtime_manifest.py
 
 validate:
 	$(PYTHON) scripts/validate.py

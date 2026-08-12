@@ -54,7 +54,7 @@
 可以通过兼容 Agent Skills 的安装工具安装：
 
 ```bash
-npx skills add ranxi2001/humanizer-cs
+npx skills add ranxi2001/humanizer-cs --copy
 ```
 
 也可以手动复制标准 skill 目录：
@@ -63,7 +63,31 @@ npx skills add ranxi2001/humanizer-cs
 cp -R skills/humanizer-cs /path/to/your/skills/
 ```
 
-运行时入口是 [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKILL.md)。技能本身是纯 Markdown，不依赖外部 API 或网络服务。
+运行时入口是 [`skills/humanizer-cs/SKILL.md`](skills/humanizer-cs/SKILL.md)。改写和审计仍在本地完成，不会联网。可选更新器需要 Python 3.10 或更高版本，并且只访问 `ranxi2001/humanizer-cs` 对应的 GitHub API 和 codeload 地址。
+
+### 更新检查
+
+从 `v0.4.6` 开始，已安装的 skill 在被使用时可以检查稳定 GitHub Release。成功检查会在 skill 目录外缓存 24 小时。检查本身不会安装新版本：Agent 会先展示精确 tag 和 commit，只有用户明确确认后才会替换文件。
+
+`v0.4.5` 及更早版本不包含更新器，需要手动重装一次，之后才能进入这条更新链路：
+
+```bash
+mv /path/to/your/skills/humanizer-cs /path/to/your/skills/humanizer-cs-v0.4.5.backup
+npx skills add ranxi2001/humanizer-cs --global --skill humanizer-cs --copy
+```
+
+请把示例路径换成实际安装位置。这里先移动旧目录，是因为 `skills` CLI 没有覆盖安装参数；旧版仍会作为备份保留，之后按提示选择目标 Agent。若使用其他安装器，也可以先移动旧目录，再重复原来的安装命令。
+
+也可以直接运行内置更新器：
+
+```bash
+python3 /path/to/humanizer-cs/scripts/update.py check --force --json
+python3 /path/to/humanizer-cs/scripts/update.py upgrade \
+  --version v0.4.7 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --confirm CONFIRMATION_KEY_FROM_CHECK
+```
+
+请在已安装 skill 目录之外运行 `upgrade`。升级命令只接受用户已确认的那次检查返回的 release ID、commit 和 confirmation key，不得换成后续检查的新值。它先核对当前安装的 manifest，在临时目录下载并校验用户确认的 commit，然后替换目录并保留旧版本备份。发现本地修改时会停止，不会静默覆盖。设置 `HUMANIZER_CS_NO_UPDATE_CHECK=1` 可以关闭被动检查。更新器不发送遥测或本地内容。
 
 ## 使用
 

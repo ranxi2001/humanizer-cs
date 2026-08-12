@@ -4,6 +4,7 @@ import copy
 import json
 import unittest
 
+from scripts.build_runtime_manifest import build_manifest
 from scripts.validate import CASES_FILE, validate_cases, validate_repository
 
 
@@ -14,6 +15,15 @@ class ValidateTest(unittest.TestCase):
 
     def test_repository_is_valid(self) -> None:
         self.assertEqual([], validate_repository())
+
+    def test_runtime_manifest_matches_package(self) -> None:
+        manifest = json.loads(
+            (CASES_FILE.parents[1] / "skills" / "humanizer-cs" / "manifest.json").read_text(
+                encoding="utf-8"
+            )
+        )
+
+        self.assertEqual(build_manifest(), manifest)
 
     def test_rejects_dropped_protected_literal(self) -> None:
         document = copy.deepcopy(self.document)

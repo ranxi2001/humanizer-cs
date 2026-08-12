@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.6 - 2026-08-12
+
+- Add an opt-out, once-daily stable Release check that runs when the installed skill is used and reports an available tag and commit without changing files.
+- Require explicit confirmation of the exact release ID, tag, and commit before upgrading; reject release drift, unsafe archives, symlink targets, and locally modified runtime files.
+- Add runtime version and SHA-256 manifest metadata, staged directory replacement, retained backups, and rollback when installation fails.
+- Add offline tests for semantic-version ordering, caching, network failures, confirmation, local drift, archive safety, release drift, successful replacement, and rollback.
+
 ## 0.4.5 - 2026-08-12
 
 - Add a dedicated comment-communication reference for incremental issue discussions, review replies, inline findings, and follow-ups.
