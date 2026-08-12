@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.5 - 2026-08-12
+
+- Add a dedicated comment-communication reference for incremental issue discussions, review replies, inline findings, and follow-ups.
+- Allow one brief, context-specific acknowledgment in a direct reply while requiring the answer, evidence, and at most one next question or action to carry the message.
+- Add a no-post gate for comments that add no new fact, decision, question, or action, plus guidance for bounded disagreement, failed reproduction, and design discussions.
+- Add anti-patterns and five deterministic evaluation cases for canned acknowledgments, report dumps, question lists, and unsupported process claims; sync runtime metadata and local validation.
+
 ## 0.4.0 - 2026-08-04
 
 - Add source-derived guidance for formal Chinese technical prose: established terminology, explicit referents, neutral labels, measured relations, concise table rows, and unknown-cause boundaries.
