@@ -27,7 +27,10 @@ flowchart LR
 6. Style edits cannot claim external authorization or completed validation.
 7. The skill does not simulate a named person or introduce fake human imperfections.
 8. Status summaries distinguish reporter-owned completion from external
-   acceptance, maintainer timing, and blocked ownership.
+   acceptance, maintainer timing, and blocked ownership. Manager-facing
+   summaries group related activity into independent outcomes and separate the
+   decision surface from supplied evidence without deleting technical-report
+   support.
 9. Chinese technical prose uses established terms and explicit referents; it
    does not manufacture measurements, causes, or conclusions to complete a
    rhetorical or tabular pattern.
@@ -44,7 +47,7 @@ The always-loaded `SKILL.md` contains routing, gates, and the final audit. Detai
 | `trust-and-policy.md` | Always |
 | `artifact-contracts.md` | Always; select one artifact section |
 | `comment-communication.md` | Review comments, replies, and discussions; thread cadence and the no-post gate |
-| `engineering-summaries.md` | Weekly reports, manager-facing status, release summaries, internship updates |
+| `engineering-summaries.md` | Weekly reports, manager-facing status, executive report sections, release summaries, internship updates |
 | `field-evidence.md` | Context-depth, label, or unfamiliar-project calibration |
 | `bilingual-terminology.md` | Chinese, translation, or mixed-language input |
 | `chinese-technical-prose.md` | Chinese research notes, experiment reports, incident summaries, status tables, or rhetorical technical prose |
@@ -64,7 +67,7 @@ Each fixture records:
 
 The dependency-free validator checks package structure and deterministic fixture invariants. These checks do not prove model behavior.
 
-`scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, and audit labels. It does not require exact wording, detect every contradiction or fabrication, or prove future behavior for another model, prompt, or client. Version `0.4.0` adds Chinese technical-prose fixtures for terminology, explicit referents, neutral labels, measured relations, concise complete rows, required headings, and unknown-cause boundaries. Release evaluation still requires recorded outputs plus human review for factual equivalence and unsupported additions.
+`scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, and audit labels. It does not require exact wording, detect every contradiction or fabrication, or prove future behavior for another model, prompt, or client. Version `0.4.0` adds Chinese technical-prose fixtures for terminology, explicit referents, neutral labels, measured relations, concise complete rows, required headings, and unknown-cause boundaries. Version `0.5.0` adds summary-first fixtures for outcome grouping, evidence layering, section roles, and detailed-report preservation. Release evaluation still requires recorded outputs plus human review for factual equivalence and unsupported additions.
 
 The historical corpus is a separate evidence layer. It checks whether generic rules conflict with observed cross-project collaboration patterns, but it does not supply expected model outputs or treat frequency as quality.
 

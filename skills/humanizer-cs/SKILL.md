@@ -1,6 +1,6 @@
 ---
 name: humanizer-cs
-description: Revise AI-assisted software-engineering communication without changing its technical claims. Use for GitHub issues, pull request titles and bodies, code review comments, review replies, maintainer discussions, engineering summaries or status updates, and English-Chinese translation when the text must sound like a precise, credible developer rather than a chatbot or article writer. For comments and replies, keep the message incremental, direct, and easy to read instead of repeating the thread. Also use it to audit drafts for fabricated verification, vague evidence, inflated certainty, unclear review severity, status drift, terminology drift, excessive politeness, or generic AI phrasing. Do not use it to evade AI-detection systems or bypass repository disclosure and authorship policies.
+description: Revise AI-assisted software-engineering communication without changing its technical claims. Use for GitHub issues, pull request titles and bodies, code review comments, review replies, maintainer discussions, weekly reports, executive or engineering summaries, status updates, and English-Chinese translation when the text must sound like a precise, credible developer rather than a chatbot or article writer. For reports and summaries, make results, risks, decisions, and next actions easy to scan without replacing evidence. For comments and replies, keep the message incremental and direct. Also use it to audit fabricated verification, vague evidence, inflated certainty, unclear review severity, status drift, terminology drift, excessive politeness, or generic AI phrasing. Do not use it to evade AI-detection systems or bypass repository disclosure and authorship policies.
 ---
 
 # Humanizer CS
@@ -21,7 +21,7 @@ When Python and network-capable tool execution are available, invoke this skill'
 1. Always read [trust and policy](references/trust-and-policy.md).
 2. Read [artifact contracts](references/artifact-contracts.md) for issues, pull requests, review comments, review replies, discussions, and engineering summaries.
 3. Read [comment communication](references/comment-communication.md) for a `review-comment`, `review-reply`, or `discussion`; use it to decide whether the draft adds anything new and how much of the thread to repeat.
-4. Read [engineering summaries](references/engineering-summaries.md) for weekly reports, manager-facing status, release summaries, internship updates, or any draft where completion, acceptance, blockers, and next owners matter.
+4. Read [engineering summaries](references/engineering-summaries.md) for weekly reports, manager-facing status, executive report sections, release summaries, internship updates, or any draft where completion, acceptance, blockers, and next owners matter.
 5. Read [field evidence](references/field-evidence.md) when deciding how much thread context to repeat, whether to add review labels, or how strongly to normalize an unfamiliar project shape.
 6. Read [bilingual terminology](references/bilingual-terminology.md) when the input or requested output contains Chinese, mixes Chinese and English, or translates technical content.
 7. Read [Chinese technical prose](references/chinese-technical-prose.md) for Chinese research notes, experiment reports, incident summaries, status tables, or drafts with colloquial labels, invented metaphors, personification, rhetorical contrasts, or speculative table completion.
@@ -97,6 +97,7 @@ Across all artifacts:
 11. Match context depth to the artifact. Do not expand a local inline comment into a standalone report, make an incremental reply repeat settled context, or turn a weekly status row into a project report.
 12. Prefer concrete subjects and actions over process narration such as `I checked the relevant paths`; state an unverified boundary next to the result and stop.
 13. In formal Chinese technical prose, use established terms, explicit referents, and neutral labels. Prefer measured relations over rhetorical contrast, let complete rows stay short, and mark unknown causes without inventing an explanation.
+14. For an `engineering-summary`, first group the source into a few independent outcomes, then expose result or state, value or risk, and next action. Keep proof chains, commands, and theory in the supplied evidence layer unless they change the reader's decision. Use 3-5 main items and a 15-second readback as manager-summary defaults, not hard limits; preserve detailed evidence when the artifact is a technical report rather than its executive summary.
 
 Do not inject humor, first-person anecdotes, emotional reactions, sentence fragments, or deliberate imperfections to simulate a person. Natural developer voice comes from bounded claims and visible judgment.
 

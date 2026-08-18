@@ -4,7 +4,7 @@
 
 Trustworthy developer communication for AI-assisted open source.
 
-`humanizer-cs` revises GitHub issues, pull requests, code review comments, review replies, maintainer discussions, and engineering summaries. It protects technical claims, verification boundaries, review severity, status ownership, project terminology, and repository policy before it touches style.
+`humanizer-cs` revises GitHub issues, pull requests, code review comments, review replies, maintainer discussions, weekly reports, and engineering summaries. It protects technical claims, verification boundaries, review severity, status ownership, project terminology, and repository policy before it touches style.
 
 Here, `CS` means computer science and software engineering, not customer service.
 
@@ -19,7 +19,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - a review comment must make severity, trigger, impact, and evidence clear;
 - a review reply must answer the technical request without claiming unperformed work;
 - a discussion reply should add one useful fact, decision, question, or action instead of replaying the thread;
-- a status summary must distinguish local completion from maintainer acceptance or blocked ownership;
+- a weekly report or status summary must group related activity into a few independent outcomes, expose results and next decisions in a short scan, and keep detailed proof in the supplied evidence layer;
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
 - repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
 
@@ -83,7 +83,7 @@ The bundled updater can also be run directly:
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.4.7 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.0 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 
@@ -95,6 +95,7 @@ Run `upgrade` from outside the installed skill directory. The command accepts on
 Use $humanizer-cs to rewrite this PR body without changing its test claims.
 Use $humanizer-cs in audit mode on these review comments.
 Use $humanizer-cs to tighten this weekly status summary for my manager.
+Use $humanizer-cs to turn this evidence-heavy report into a 15-second executive summary without deleting the technical evidence.
 Use $humanizer-cs to translate this issue to Chinese and preserve Kubernetes API terms.
 ```
 
@@ -103,7 +104,7 @@ The skill supports:
 - `rewrite`: return the revised artifact;
 - `audit`: report trust, reviewability, and style defects without rewriting;
 - English, Simplified Chinese, and mixed technical text;
-- engineering summaries and manager-facing status updates;
+- summary-first weekly reports, executive summaries, and manager-facing status updates;
 - Chinese research notes, experiment reports, incident summaries, and status tables;
 - project templates and project-specific terminology;
 - incremental comments and replies with an explicit no-post gate;

@@ -53,6 +53,28 @@ class ModelEvaluatorTest(unittest.TestCase):
                 self.assertFalse(result.passed)
                 self.assertTrue(any("causal relation" in error for error in result.errors))
 
+    def test_summary_report_cases_accept_expected_outputs(self) -> None:
+        case_ids = (
+            "summary-zh-groups-outcomes-and-layers-evidence",
+            "summary-zh-separates-learning-question-and-plan",
+            "summary-zh-replaces-technical-contract-wording",
+            "summary-en-preserves-detailed-report-evidence",
+        )
+
+        for case_id in case_ids:
+            with self.subTest(case_id=case_id):
+                case = self.cases[case_id]
+                self.assertTrue(score_output(case, case["expected"]).passed)
+
+    def test_detailed_report_case_rejects_evidence_deletion(self) -> None:
+        case = self.cases["summary-en-preserves-detailed-report-evidence"]
+        output = "- Retry failures observed.\n- Root cause pending.\n- Follow up next week."
+
+        result = score_output(case, output)
+
+        self.assertFalse(result.passed)
+        self.assertTrue(any("drops protected literal" in error for error in result.errors))
+
     def test_scores_recorded_document(self) -> None:
         case_id = self.first_case["id"]
         document = {

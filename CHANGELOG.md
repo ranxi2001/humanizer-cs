@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 - 2026-08-18
+
+- Add a summary-first workflow for weekly reports, manager updates, and executive report sections: identify the reader's decision, group related activity into independent outcomes, and expose result, value or risk, and next action in a short scan.
+- Separate manager-facing summaries from supplied evidence while preserving detailed commands, methodology, causal support, and design alternatives in technical-report bodies.
+- Add section contracts for progress, learning, questions, and next plans; add Chinese guidance for literal technical use of `合同` and a 15-second readback gate.
+- Add deterministic evaluation coverage for outcome grouping, evidence layering, section roles, and detailed-report false-positive protection.
+
 ## 0.4.6 - 2026-08-12
 
 - Add an opt-out, once-daily stable Release check that runs when the installed skill is used and reports an available tag and commit without changing files.

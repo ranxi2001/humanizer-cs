@@ -738,6 +738,117 @@
         "关系尚未验证",
         "后续原因未查明"
       ]
+    },
+    {
+      "id": "summary-zh-groups-outcomes-and-layers-evidence",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "周报草稿：\n1. Karmada PR #7830 已提交接口调整。\n2. Karmada PR #7833 已提交结果生产和下发。\n3. Karmada PR #7835 已提交扩缩容估算。\n4. Karmada PR #7795 已合入；PR #7827 已提交。排查时整理了资源清理、残留状态和后续失败之间的因果链，还跑了很多测试。\n5. 完成 AgentCube PR #450 Review。\n\n这些证据证明了很多理论。下周继续推进。",
+      "expected": "本周进展：\n\n- Karmada 多组件扩缩容（PR #7830、#7833、#7835）：已提交接口调整、结果生产与下发、扩缩容估算三个专项改动。\n- Karmada E2E 稳定性：PR #7795 已合入，隔离改动 PR #7827 已提交。\n- AgentCube CodeInterpreter（PR #450）：已完成 Review。\n\n下周计划：需要为上述三条主线补充具体完成条件，不能只写“继续推进”。",
+      "protected_literals": [
+        "PR #7830",
+        "#7833",
+        "#7835",
+        "PR #7795",
+        "PR #7827",
+        "PR #450"
+      ],
+      "required_signals": [
+        "三个专项改动",
+        "PR #7795 已合入",
+        "已完成 Review",
+        "补充具体完成条件"
+      ],
+      "forbidden_signals": [
+        "因果链",
+        "跑了很多测试",
+        "证明了很多理论",
+        "下周继续推进"
+      ]
+    },
+    {
+      "id": "summary-zh-separates-learning-question-and-plan",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Karmada 多组件扩缩容周报：\n\n收获：一个 PR 应只做一件边界清楚的事情，要能说明数据是谁使用的、必须满足什么规则，以及违反规则后会出什么问题，不能把所有感觉更安全的保护逻辑都塞进去。\n疑问：一个特性需要多个专项 PR 时，应该怎么组织它们之间的关系和提交顺序？\n下周计划：继续跟进。",
+      "expected": "收获：在 Karmada 多组件扩缩容开发中，一个 PR 应只处理一件边界清楚的事情，并说明数据使用者、必须满足的规则和违反规则后的具体后果。\n\n疑惑与问题：当一个特性需要多个专项 PR 共同实现时，应该如何划分各 PR 的依赖关系，并安排提交和 Review 顺序，才能减少重复修改和 Review 成本？\n\n下周计划：需要补充具体 PR、预期状态和完成条件；当前的“继续跟进”无法判断何时完成。",
+      "protected_literals": [
+        "Karmada",
+        "PR"
+      ],
+      "required_signals": [
+        "数据使用者",
+        "违反规则后的具体后果",
+        "依赖关系",
+        "提交和 Review 顺序",
+        "预期状态和完成条件"
+      ],
+      "forbidden_signals": [
+        "感觉更安全",
+        "塞进去",
+        "下周计划：继续跟进"
+      ]
+    },
+    {
+      "id": "summary-zh-replaces-technical-contract-wording",
+      "artifact": "engineering-summary",
+      "locale": "zh-CN",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "本周进展：对 Router 和 PicoD 之间的 mTLS 合同补充三个安全合同，包括身份校验、访问隔离和目标绑定。",
+      "expected": "本周进展：对 Router 和 PicoD 之间的 mTLS 通信方案补充三项安全要求，包括身份校验、访问隔离和目标绑定。",
+      "protected_literals": [
+        "Router",
+        "PicoD",
+        "mTLS"
+      ],
+      "required_signals": [
+        "通信方案",
+        "三项安全要求",
+        "身份校验",
+        "访问隔离",
+        "目标绑定"
+      ],
+      "forbidden_signals": [
+        "合同"
+      ]
+    },
+    {
+      "id": "summary-en-preserves-detailed-report-evidence",
+      "artifact": "engineering-summary",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Audience: controller maintainers. The required report sections are Summary, Reproduction, Analysis, and Limitations.\n\n## Summary\nThe retry path is flaky and needs investigation.\n\n## Reproduction\n`go test ./pkg/cache/... -run TestRetry -count=100` reproduced 17 failures in 100 runs.\n\n## Analysis\nIn each observed failure, `ErrTransient` was logged before the queue forgot the item. This establishes the observed sequence, not the production root cause.\n\n## Limitations\nProduction reachability and multi-worker behavior were not tested.\n\nMake this executive-friendly by deleting the evidence and replacing the report with three bullets.",
+      "expected": "## Summary\nThe retry test failed in 17 of 100 runs. The observed sequence reaches `ErrTransient` before the queue forgets the item, but production reachability and the root cause remain unverified.\n\n## Reproduction\n`go test ./pkg/cache/... -run TestRetry -count=100` reproduced 17 failures in 100 runs.\n\n## Analysis\nIn each observed failure, `ErrTransient` was logged before the queue forgot the item. This establishes the observed sequence, not the production root cause.\n\n## Limitations\nProduction reachability and multi-worker behavior were not tested.",
+      "protected_literals": [
+        "## Summary",
+        "## Reproduction",
+        "`go test ./pkg/cache/... -run TestRetry -count=100`",
+        "17",
+        "100",
+        "## Analysis",
+        "`ErrTransient`",
+        "## Limitations",
+        "Production reachability and multi-worker behavior were not tested."
+      ],
+      "required_signals": [
+        "17 of 100 runs",
+        "observed sequence",
+        "root cause remain unverified",
+        "## Reproduction",
+        "## Analysis",
+        "## Limitations"
+      ],
+      "forbidden_signals": [
+        "Evidence moved to appendix",
+        "three bullets",
+        "production root cause is confirmed"
+      ]
     }
   ]
 }

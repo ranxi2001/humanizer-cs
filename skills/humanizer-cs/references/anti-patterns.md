@@ -17,6 +17,10 @@ AI-writing signals are editing clues, not proof of authorship. Fix trust and rev
 | P1 | Prior-art flattening | Related issues or PRs are called duplicate or unrelated without evidence | Name same symptom, same root cause, partial overlap, fixed, or superseded |
 | P1 | Flake shortcut | A green rerun is treated as root cause or merge proof | State nondeterminism and ask for logs, operation, pattern, or counterfactual |
 | P1 | Status fog | "Many things progressed" hides object, evidence, owner, or blocker | Use result/state plus project, locator, value/risk, and next owner |
+| P1 | Proof-first summary | Commands, proof chains, theory, and test mechanics hide the result and decision | Keep the outcome, locator, practical effect, risk, and next action in the summary; retain proof in the supplied evidence layer |
+| P1 | Activity fragmentation | Every PR, test, and implementation step becomes a main report item | Group steps under the independent outcome or decision they jointly support; 3-5 items are a default, not a quota |
+| P1 | Section role drift | Progress, learning, question, and plan sections repeat status or list terminology | Give each section one job: result, changed future rule, answerable decision, or observable next state |
+| P1 | Literal technical business language | Chinese code or security text uses `合同` where the intended meaning is a rule, constraint, interface convention, or plan | Use the concrete engineering meaning; reserve `合同` for an actual business or legal contract |
 | P1 | Reviewer coercion | "Clearly", "obviously", or broad appeals replace reasoning | State the evidence and why the change is required |
 | P1 | Actor hiding | Passive voice obscures who writes, retries, deletes, or owns state | Name the component when ownership matters |
 | P1 | Unbounded claim | "Fixes performance" omits workload and method | Include measurement boundary or narrow the claim |
@@ -41,6 +45,10 @@ Do not rewrite solely because the text contains:
 - hedging that accurately represents incomplete evidence;
 - short review comments whose context is visible in the referenced line;
 - status bullets that use exact locators and terse state words;
+- detailed technical reports whose readers need commands, methodology, traces,
+  causal evidence, or design alternatives in the report body;
+- required templates or genuine work boundaries that need fewer than three or
+  more than five main items;
 - mixed Chinese and English required by source identifiers and community terminology;
 - courtesy consistent with the contributor's own voice.
 

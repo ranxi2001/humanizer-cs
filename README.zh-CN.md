@@ -4,7 +4,7 @@
 
 面向 AI 辅助开源协作的可信开发者沟通技能。
 
-`humanizer-cs` 用于修改 GitHub issue、PR 标题和正文、code review comment、review reply、维护者讨论以及工程总结。它先保护技术结论、验证边界、review 严重级别、状态归属、项目术语和仓库政策，再处理语言风格。
+`humanizer-cs` 用于修改 GitHub issue、PR 标题和正文、code review comment、review reply、维护者讨论、周报以及工程总结。它先保护技术结论、验证边界、review 严重级别、状态归属、项目术语和仓库政策，再处理语言风格。
 
 项目名中的 `CS` 指 computer science 和软件工程，不是 customer service。
 
@@ -19,7 +19,7 @@
 - review comment 需要明确严重级别、触发路径、影响和证据；
 - review reply 需要直接回答技术问题，不能暗示未完成的修改或测试；
 - discussion 回复应增加事实、决策、问题或动作，不应把整段讨论重新复述一遍；
-- 工程总结需要区分本地完成、maintainer 接受、外部阻塞和下一责任人；
+- 周报或工程总结需要把相关活动归并为少量独立结果，让读者快速看到结果和下一步，并把详细证明留在已有证据层；
 - 中英文转换需要保留标识符、规范性措辞、否定范围和项目统一术语；
 - 仓库可能允许 AI 生成代码，却禁止使用 AI 回复 review comment。
 
@@ -83,7 +83,7 @@ npx skills add ranxi2001/humanizer-cs --global --skill humanizer-cs --copy
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.4.7 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.0 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 
@@ -95,10 +95,11 @@ python3 /path/to/humanizer-cs/scripts/update.py upgrade \
 使用 $humanizer-cs 修改这个 PR 正文，不要改变测试结论。
 使用 $humanizer-cs 的 audit 模式检查这些 review comments。
 使用 $humanizer-cs 收紧这份给 manager 的周报总结。
+使用 $humanizer-cs 把这份包含大量证明细节的报告改成 15 秒可读的摘要，同时保留技术证据。
 使用 $humanizer-cs 把这个 issue 翻译为中文，并保留 Kubernetes API 术语。
 ```
 
-当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、工程总结、manager-facing status update、中文研究记录、实验报告、故障总结、状态表格，以及增量评论和回复。
+当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、结果优先的周报和执行摘要、manager-facing status update、中文研究记录、实验报告、故障总结、状态表格，以及增量评论和回复。
 
 ## 开发
 
