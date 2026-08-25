@@ -27,11 +27,12 @@
 
 ## 信任契约
 
-技能按顺序执行三道门：
+技能按顺序执行四道门：
 
 1. **政策门：**读取目标项目当前的 AI、披露、模板和贡献规则。
 2. **技术事实门：**锁定标识符、证据等级、测试结果、严重级别和不确定性。
 3. **沟通门：**按照 issue、PR、review、reply、discussion 或工程总结的协作契约组织内容，最后清理低信息量的 AI 表达。
+4. **格式门：**拒绝按 80 字符或其他固定列宽机械拆分自然段，同时保留 Markdown 结构和仓库明确要求的换行。
 
 如果项目禁止在目标协作文本中使用 AI，技能会停止，不生成可直接粘贴到上游的候选文本。
 
@@ -83,7 +84,7 @@ npx skills add ranxi2001/humanizer-cs --global --skill humanizer-cs --copy
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.5.0 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.1 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 

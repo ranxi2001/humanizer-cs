@@ -1,10 +1,10 @@
 {
   "files": {
     "LICENSE": "5088523eaa6d6345df7812be292bf577010e2009ad1f83a937f39ef0a770171a",
-    "SKILL.md": "0a1d1c0d3cfdc46b48736f0ef2e10fbce9315bb5d3424bc501af386fe511c0a7",
-    "VERSION": "a0ad50640139a524f86591157145bf1d4674ea9c065bfea21558f0f7b04430c8",
+    "SKILL.md": "fefb26b0b6bb60a1569b60c5e6c4192ed9b2d107cfb9e67efec356e2be550748",
+    "VERSION": "aba951626c8690ce493cbc8f018205bb468003f61fbf00fd3d3c71cebabc0177",
     "agents/openai.yaml": "d8656fa0759332739ab660d580dc243033c4f8bcd6720346b1ca69efb8376037",
-    "references/anti-patterns.md": "bc0b7f7bbf5ad0e9390090dc2ba5de6b521708ea989f78e5778c11845c5cc359",
+    "references/anti-patterns.md": "4741b8679e6dd8876f9d935ddf6488e89d127b8e4745cfec45e27d072a468b1a",
     "references/artifact-contracts.md": "8125b7f60a5a7a2db65a0333ec446ca2b24cd9e853c306e66b1c022daabaf978",
     "references/bilingual-terminology.md": "fc10eafa663e658980f7e51933983668b12b3ee9d292ddb05a41326fc72b936c",
     "references/chinese-technical-prose.md": "eecaae065318d8e475b7a971b3b624cee9b237c3327c0b1967f0e2ac35d2b7b5",
@@ -17,5 +17,5 @@
   "name": "humanizer-cs",
   "repository": "ranxi2001/humanizer-cs",
   "schema_version": 1,
-  "version": "0.5.0"
+  "version": "0.5.1"
 }

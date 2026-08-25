@@ -111,6 +111,12 @@ Check in this order:
 
 Compare the rewrite against the source ledger. If a sentence cannot be traced to the input or supplied evidence, remove it or label it as a question.
 
+Then apply the formatting gate:
+
+- Reject fixed-column hard wrapping in prose, including line breaks inserted only to stay near 80 characters or another editor width. Keep one semantic prose paragraph on one physical Markdown line.
+- Preserve intentional blank lines and structural line breaks in headings, separate list items, blockquotes, tables, code fences, diffs, templates, and syntax-sensitive content.
+- Do not join distinct paragraphs or list items. Unwrap only soft line breaks inside the same prose paragraph, and retain source wrapping when the user or target repository explicitly requires it.
+
 ## Return the right output
 
 - In `rewrite` mode, return only the revised artifact unless the user asks for rationale.

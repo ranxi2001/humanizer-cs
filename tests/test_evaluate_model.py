@@ -75,6 +75,19 @@ class ModelEvaluatorTest(unittest.TestCase):
         self.assertFalse(result.passed)
         self.assertTrue(any("drops protected literal" in error for error in result.errors))
 
+    def test_prose_formatting_gate_rejects_mechanical_hard_wrap(self) -> None:
+        case = self.cases["pr-en-removes-mechanical-prose-wrap"]
+        self.assertTrue(score_output(case, case["expected"]).passed)
+        output = case["expected"].replace(
+            "after `syncTarget` returns `ErrTransient`",
+            "after `syncTarget` returns\n`ErrTransient`",
+        )
+
+        result = score_output(case, output)
+
+        self.assertFalse(result.passed)
+        self.assertTrue(any("mechanically hard-wraps prose" in error for error in result.errors))
+
     def test_scores_recorded_document(self) -> None:
         case_id = self.first_case["id"]
         document = {

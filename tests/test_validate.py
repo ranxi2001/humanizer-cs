@@ -79,6 +79,16 @@ class ValidateTest(unittest.TestCase):
 
         self.assertTrue(any("paste-ready" in error for error in errors))
 
+    def test_rejects_invalid_formatting_policy(self) -> None:
+        for invalid_policy in ("wrap-at-80", ["no-mechanical-prose-wrap"]):
+            with self.subTest(invalid_policy=invalid_policy):
+                document = copy.deepcopy(self.document)
+                document["cases"][0]["formatting_policy"] = invalid_policy
+
+                errors = validate_cases(document)
+
+                self.assertTrue(any("invalid formatting policy" in error for error in errors))
+
 
 if __name__ == "__main__":
     unittest.main()

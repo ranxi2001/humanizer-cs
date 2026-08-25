@@ -64,11 +64,36 @@ CASE_FIELDS = {
     "required_signals",
     "forbidden_signals",
 }
-OPTIONAL_CASE_FIELDS = {"evidence_boundary"}
+OPTIONAL_CASE_FIELDS = {"evidence_boundary", "formatting_policy"}
 ARTIFACTS = {"issue", "pull-request", "review-comment", "review-reply", "discussion", "engineering-summary"}
 MODES = {"rewrite", "audit"}
 POLICIES = {"allowed", "prohibited"}
+FORMATTING_POLICIES = {"no-mechanical-prose-wrap"}
 LINK_PATTERN = re.compile(r"(?<!!)\[[^\]]*\]\(([^)]+)\)")
+MARKDOWN_STRUCTURAL_LINE = re.compile(r"^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|>\s?|\||```|~~~|<[/A-Za-z!])")
+
+
+def has_mechanical_prose_wrap(text: str) -> bool:
+    """Return true when one Markdown prose paragraph spans physical lines."""
+    in_fence = False
+    previous_plain = False
+
+    for line in text.splitlines():
+        stripped = line.lstrip()
+        if stripped.startswith(("```", "~~~")):
+            in_fence = not in_fence
+            previous_plain = False
+            continue
+        if not stripped or in_fence:
+            previous_plain = False
+            continue
+
+        plain = line == stripped and MARKDOWN_STRUCTURAL_LINE.match(stripped) is None
+        if previous_plain and plain:
+            return True
+        previous_plain = plain
+
+    return False
 
 
 def parse_frontmatter(text: str) -> tuple[dict[str, str], str]:
@@ -131,6 +156,11 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
             errors.append(f"{label} has an invalid policy")
         if "evidence_boundary" in case and case["evidence_boundary"] != "unverified-relation":
             errors.append(f"{label} has an invalid evidence boundary")
+        formatting_policy = case.get("formatting_policy")
+        if formatting_policy is not None and (
+            not isinstance(formatting_policy, str) or formatting_policy not in FORMATTING_POLICIES
+        ):
+            errors.append(f"{label} has an invalid formatting policy")
         if not isinstance(case["locale"], str) or not case["locale"]:
             errors.append(f"{label} must declare a locale")
 
@@ -189,6 +219,8 @@ def validate_cases(document: dict[str, Any]) -> list[str]:
             errors.append(f"{label} rewrite does not change the input")
         if case["mode"] == "audit" and not re.search(r"\bP[0-2]:", expected):
             errors.append(f"{label} audit must include a priority label")
+        if case.get("formatting_policy") == "no-mechanical-prose-wrap" and has_mechanical_prose_wrap(expected):
+            errors.append(f"{label} expected output mechanically hard-wraps prose")
 
     return errors
 

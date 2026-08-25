@@ -31,6 +31,7 @@ AI-writing signals are editing clues, not proof of authorship. Fix trust and rev
 | P1 | Repeated meta-validation disclaimer | Repeated "I checked the relevant paths" or broad "this does not establish ... end to end" scaffolding narrates the process instead of the result | Keep one concrete tested boundary when it matters, then omit redundant process narration |
 | P2 | Promotional adjectives | "Robust", "seamless", and "comprehensive" replace behavior | Name the guarantee, failure mode, or measured result |
 | P2 | Mechanical structure | Every point has a bold label and three subpoints | Use the artifact's natural shape; keep lists only for list-shaped content |
+| P2 | Mechanical hard wrap | Prose is split near 80 characters or another fixed width even though the rendered artifact does not require it | Keep each semantic prose paragraph on one physical Markdown line |
 | P2 | Generic conclusion | "This improves quality and maintainability" adds no evidence | End on validation, residual risk, decision, or next action |
 | P2 | Offer to continue | "Let me know if you want more" leaks assistant framing | Remove it |
 
@@ -51,5 +52,8 @@ Do not rewrite solely because the text contains:
   more than five main items;
 - mixed Chinese and English required by source identifiers and community terminology;
 - courtesy consistent with the contributor's own voice.
+- line breaks required by headings, separate list items, blockquotes, tables,
+  code fences, diffs, templates, syntax-sensitive content, or an explicit user
+  or repository formatting rule.
 
 Do not add random variation, typos, slang, personal anecdotes, or emotional reactions. Those simulate a person without improving trust.

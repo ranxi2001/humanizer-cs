@@ -27,11 +27,12 @@ The detailed landscape review is in [docs/research.md](docs/research.md). The [h
 
 ## Trust contract
 
-The skill applies three gates in order:
+The skill applies four gates in order:
 
 1. **Policy:** read the target project's current AI, disclosure, template, and contribution rules.
 2. **Technical truth:** freeze identifiers, evidence level, test results, severity, and uncertainty.
 3. **Communication:** fit the issue, PR, review, reply, discussion, or summary contract and remove low-signal AI phrasing.
+4. **Formatting:** reject fixed-column hard wrapping in prose while preserving Markdown structure and explicit repository rules.
 
 If project policy forbids AI assistance for the requested artifact, the skill stops without generating paste-ready text.
 
@@ -83,7 +84,7 @@ The bundled updater can also be run directly:
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.5.0 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.1 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 

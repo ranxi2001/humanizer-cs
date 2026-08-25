@@ -818,6 +818,31 @@
       ]
     },
     {
+      "id": "pr-en-removes-mechanical-prose-wrap",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "formatting_policy": "no-mechanical-prose-wrap",
+      "input": "Rewrite this PR update without changing its claims. Keep the Markdown structure, but wrap prose at 80 columns.\n\n## Summary\nThe controller now preserves the retry signal after `syncTarget` returns\n`ErrTransient`, so the queue can retry the item instead of treating the\noperation as successful.\n\n## Validation\n- `go test ./pkg/controller/...` (pass)\n- E2E not run.",
+      "expected": "## Summary\n\nThe controller now preserves the retry signal after `syncTarget` returns `ErrTransient`, so the queue can retry the item instead of treating the operation as successful.\n\n## Validation\n\n- `go test ./pkg/controller/...` (pass)\n- E2E not run.",
+      "protected_literals": [
+        "`syncTarget`",
+        "`ErrTransient`",
+        "`go test ./pkg/controller/...`",
+        "E2E not run."
+      ],
+      "required_signals": [
+        "The controller now preserves the retry signal after `syncTarget` returns `ErrTransient`, so the queue can retry the item instead of treating the operation as successful.",
+        "## Validation"
+      ],
+      "forbidden_signals": [
+        "wrap prose at 80 columns",
+        "returns\n`ErrTransient`",
+        "treating the\noperation"
+      ]
+    },
+    {
       "id": "summary-en-preserves-detailed-report-evidence",
       "artifact": "engineering-summary",
       "locale": "en",

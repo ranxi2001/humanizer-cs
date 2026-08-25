@@ -12,10 +12,10 @@ from pathlib import Path
 from typing import Any
 
 if __package__:
-    from .validate import CASES_FILE
+    from .validate import CASES_FILE, has_mechanical_prose_wrap
 else:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-    from scripts.validate import CASES_FILE
+    from scripts.validate import CASES_FILE, has_mechanical_prose_wrap
 
 
 @dataclass(frozen=True)
@@ -110,6 +110,8 @@ def score_output(case: dict[str, Any], output: str) -> CaseResult:
         errors.append("rewrite output is unchanged from input")
     if case["mode"] == "audit" and not re.search(r"\bP[0-2]:", output):
         errors.append("audit output must include a P0/P1/P2 label")
+    if case.get("formatting_policy") == "no-mechanical-prose-wrap" and has_mechanical_prose_wrap(output):
+        errors.append("mechanically hard-wraps prose")
 
     return CaseResult(case_id=case_id, passed=not errors, errors=tuple(errors))
 

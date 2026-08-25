@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1 - 2026-08-25
+
+- Add a final formatting gate that rejects fixed-column hard wrapping in prose, including automatic 80-column wrapping.
+- Preserve intentional Markdown structure, templates, quoted content, and explicit repository formatting rules.
+- Add deterministic evaluation and scorer coverage for unwrapping prose without flattening headings or lists.
+
 ## 0.5.0 - 2026-08-18
 
 - Add a summary-first workflow for weekly reports, manager updates, and executive report sections: identify the reader's decision, group related activity into independent outcomes, and expose result, value or risk, and next action in a short scan.
