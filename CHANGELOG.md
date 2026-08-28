@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2 - 2026-08-28
+
+- Distinguish discarded session-only proposals from repository or user-approved baseline changes when rewriting titles, pull requests, comments, and engineering summaries.
+- Remove `X-free` framing and other correction-history residue while preserving real removals, required negation, compatibility, safety, quotation, comparison, and audit facts.
+- Add paired evaluation coverage for omitting an unsaved implementation draft and retaining a public API migration.
+- Make runtime manifest generation stable across LF and CRLF Git checkouts.
+
 ## 0.5.1 - 2026-08-25
 
 - Add a final formatting gate that rejects fixed-column hard wrapping in prose, including automatic 80-column wrapping.

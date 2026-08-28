@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import copy
 import json
+import tempfile
 import unittest
+from pathlib import Path
 
-from scripts.build_runtime_manifest import build_manifest
+from scripts.build_runtime_manifest import build_manifest, sha256
 from scripts.validate import CASES_FILE, validate_cases, validate_repository
 
 
@@ -24,6 +26,15 @@ class ValidateTest(unittest.TestCase):
         )
 
         self.assertEqual(build_manifest(), manifest)
+
+    def test_runtime_manifest_hash_normalizes_text_line_endings(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            lf_path = Path(directory) / "lf.md"
+            crlf_path = Path(directory) / "crlf.md"
+            lf_path.write_bytes(b"first\nsecond\n")
+            crlf_path.write_bytes(b"first\r\nsecond\r\n")
+
+            self.assertEqual(sha256(lf_path), sha256(crlf_path))
 
     def test_rejects_dropped_protected_literal(self) -> None:
         document = copy.deepcopy(self.document)

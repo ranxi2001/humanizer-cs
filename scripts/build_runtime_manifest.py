@@ -11,13 +11,17 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "skills" / "humanizer-cs"
 MANIFEST = RUNTIME / "manifest.json"
+TEXT_FILENAMES = {"LICENSE", "VERSION"}
+TEXT_SUFFIXES = {".json", ".md", ".py", ".txt", ".yaml", ".yml"}
 
 
 def sha256(path: Path) -> str:
+    """Hash portable package bytes, independent of Git's text checkout mode."""
     digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(64 * 1024), b""):
-            digest.update(chunk)
+    payload = path.read_bytes()
+    if path.name in TEXT_FILENAMES or path.suffix in TEXT_SUFFIXES:
+        payload = payload.replace(b"\r\n", b"\n")
+    digest.update(payload)
     return digest.hexdigest()
 
 

@@ -15,6 +15,7 @@ AI-writing signals are editing clues, not proof of authorship. Fix trust and rev
 | P1 | Local report paste | A PR body or comment repeats full investigation notes | Use locators, validation, risks, and the reviewer entry point |
 | P1 | Template overfill | Empty sections and repeated summaries hide the decision | Keep required fields; remove sections that add no decision value when allowed |
 | P1 | Prior-art flattening | Related issues or PRs are called duplicate or unrelated without evidence | Name same symptom, same root cause, partial overlap, fixed, or superseded |
+| P1 | Session-residue framing | A discarded chat proposal becomes the PR title, opening contrast, non-goal, or `X-free` compliance claim | Regenerate from the accepted baseline; mention the alternative only when the artifact needs a real change, comparison, compatibility, safety, quotation, or audit fact |
 | P1 | Flake shortcut | A green rerun is treated as root cause or merge proof | State nondeterminism and ask for logs, operation, pattern, or counterfactual |
 | P1 | Status fog | "Many things progressed" hides object, evidence, owner, or blocker | Use result/state plus project, locator, value/risk, and next owner |
 | P1 | Proof-first summary | Commands, proof chains, theory, and test mechanics hide the result and decision | Keep the outcome, locator, practical effect, risk, and next action in the summary; retain proof in the supplied evidence layer |
@@ -44,6 +45,7 @@ Do not rewrite solely because the text contains:
 - precise formal vocabulary used by the project or standard;
 - bullets, tables, headings, or templates that improve scanning;
 - hedging that accurately represents incomplete evidence;
+- necessary negation, real removals or migrations, compatibility and safety exclusions, requested comparisons, quotations, and audit history;
 - short review comments whose context is visible in the referenced line;
 - status bullets that use exact locators and terse state words;
 - detailed technical reports whose readers need commands, methodology, traces,

@@ -39,6 +39,7 @@ Determine:
 - audience and decision: reproduce, accept scope, review, change code, answer a question, approve, report status, or escalate a blocker;
 - thread state: new thread, direct reply, or follow-up, and the one new fact, decision, disagreement, question, or action the draft should add;
 - available evidence: source refs, reproduction, commands, results, CI, measurements, and unresolved assumptions.
+- communication baseline: the repository or user-approved state that the artifact must explain, distinct from discarded session-only drafts or wording corrections.
 
 If the artifact type is unclear but the draft makes it obvious, infer it. Ask only when the choice would materially change the result.
 
@@ -98,6 +99,7 @@ Across all artifacts:
 12. Prefer concrete subjects and actions over process narration such as `I checked the relevant paths`; state an unverified boundary next to the result and stop.
 13. In formal Chinese technical prose, use established terms, explicit referents, and neutral labels. Prefer measured relations over rhetorical contrast, let complete rows stay short, and mark unknown causes without inventing an explanation.
 14. For an `engineering-summary`, first group the source into a few independent outcomes, then expose result or state, value or risk, and next action. Keep proof chains, commands, and theory in the supplied evidence layer unless they change the reader's decision. Use 3-5 main items and a 15-second readback as manager-summary defaults, not hard limits; preserve detailed evidence when the artifact is a technical report rather than its executive summary.
+15. Build titles, openings, and summaries from the accepted, evidence-backed state. Do not turn a discarded session-only alternative or an instruction such as `do not mention X` into an `X-free` label, contrast, euphemism, or compliance claim. Preserve real baseline changes, required negation, safety and compatibility facts, quotations, audits, and requested comparisons.
 
 Do not inject humor, first-person anecdotes, emotional reactions, sentence fragments, or deliberate imperfections to simulate a person. Natural developer voice comes from bounded claims and visible judgment.
 

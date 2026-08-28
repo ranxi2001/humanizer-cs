@@ -41,6 +41,8 @@ Do not preselect an implementation when the project has not accepted the contrac
 
 The body is an index to the issue, diff, tests, and risks. It is not an implementation diary.
 
+Derive old and new behavior from the repository or user-approved baseline. A discarded proposal or unsaved assistant draft is not project history and should not become a PR title, contrast, non-goal, or explanation. A real removal, migration, or compatibility boundary remains part of the change and must be stated when reviewers or users need it.
+
 ```text
 Problem or old observable behavior
 New contract-level behavior

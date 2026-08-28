@@ -510,7 +510,12 @@ class UpdateTest(unittest.TestCase):
             real = root / "real"
             write_runtime(real, "0.4.6")
             linked = root / "linked"
-            linked.symlink_to(real, target_is_directory=True)
+            try:
+                linked.symlink_to(real, target_is_directory=True)
+            except OSError as exc:
+                if getattr(exc, "winerror", None) == 1314:
+                    self.skipTest("Windows account cannot create symbolic links")
+                raise
 
             with self.assertRaisesRegex(update.UpdateError, "symbolic-link installation"):
                 update.apply_upgrade(

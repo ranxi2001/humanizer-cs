@@ -19,6 +19,7 @@
 - review comment 需要明确严重级别、触发路径、影响和证据；
 - review reply 需要直接回答技术问题，不能暗示未完成的修改或测试；
 - discussion 回复应增加事实、决策、问题或动作，不应把整段讨论重新复述一遍；
+- 最终标题和总结应说明仓库已接受的状态，不应把仅在会话中被弃用的方案写成项目历史；
 - 周报或工程总结需要把相关活动归并为少量独立结果，让读者快速看到结果和下一步，并把详细证明留在已有证据层；
 - 中英文转换需要保留标识符、规范性措辞、否定范围和项目统一术语；
 - 仓库可能允许 AI 生成代码，却禁止使用 AI 回复 review comment。
@@ -84,7 +85,7 @@ npx skills add ranxi2001/humanizer-cs --global --skill humanizer-cs --copy
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.5.1 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.2 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 

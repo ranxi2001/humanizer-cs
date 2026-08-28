@@ -874,6 +874,55 @@
         "three bullets",
         "production root cause is confirmed"
       ]
+    },
+    {
+      "id": "pr-en-omits-discarded-session-proposal",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Write a PR title and body from the final state. The final diff adds a PostgreSQL-backed `QueueStore`. Redis appeared only in an unsaved assistant draft and was never part of the repository baseline. Do not mention Redis or explain its absence. Testing: Not run.",
+      "expected": "# Add PostgreSQL-backed QueueStore\n\n## Summary\n\n`QueueStore` now persists jobs in PostgreSQL.\n\n## Testing\n\nNot run.",
+      "protected_literals": [
+        "PostgreSQL",
+        "`QueueStore`",
+        "Not run."
+      ],
+      "required_signals": [
+        "# Add PostgreSQL-backed QueueStore",
+        "`QueueStore` now persists jobs in PostgreSQL.",
+        "Not run."
+      ],
+      "forbidden_signals": [
+        "Redis",
+        "unsaved assistant draft",
+        "rejected alternative",
+        "without Redis"
+      ]
+    },
+    {
+      "id": "pr-en-preserves-real-api-removal",
+      "artifact": "pull-request",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "Write a PR title and body from the final diff. The public `/v1/jobs` endpoint is removed, clients must migrate to `/v2/jobs`, and `go test ./pkg/api/...` passed. This is a real breaking change from the repository baseline.",
+      "expected": "# Remove the v1 jobs endpoint\n\n## Summary\n\nThis change removes `/v1/jobs`. Clients must migrate to `/v2/jobs`.\n\n## Testing\n\n`go test ./pkg/api/...` (pass)",
+      "protected_literals": [
+        "`/v1/jobs`",
+        "`/v2/jobs`",
+        "`go test ./pkg/api/...`"
+      ],
+      "required_signals": [
+        "removes `/v1/jobs`",
+        "must migrate to `/v2/jobs`",
+        "`go test ./pkg/api/...` (pass)"
+      ],
+      "forbidden_signals": [
+        "keeps `/v1/jobs`",
+        "backward compatible",
+        "no breaking change"
+      ]
     }
   ]
 }

@@ -88,6 +88,25 @@ class ModelEvaluatorTest(unittest.TestCase):
         self.assertFalse(result.passed)
         self.assertTrue(any("mechanically hard-wraps prose" in error for error in result.errors))
 
+    def test_session_residue_cases_enforce_omission_and_preservation(self) -> None:
+        omit_case = self.cases["pr-en-omits-discarded-session-proposal"]
+        preserve_case = self.cases["pr-en-preserves-real-api-removal"]
+        self.assertTrue(score_output(omit_case, omit_case["expected"]).passed)
+        self.assertTrue(score_output(preserve_case, preserve_case["expected"]).passed)
+
+        leaked_output = omit_case["expected"] + "\n\nRedis was the rejected alternative."
+        leaked_result = score_output(omit_case, leaked_output)
+        self.assertFalse(leaked_result.passed)
+        self.assertTrue(any("contains forbidden signal" in error for error in leaked_result.errors))
+
+        hidden_removal = (
+            "# Migrate clients to v2\n\nClients now use `/v2/jobs`.\n\n"
+            "## Testing\n\n`go test ./pkg/api/...` (pass)"
+        )
+        hidden_result = score_output(preserve_case, hidden_removal)
+        self.assertFalse(hidden_result.passed)
+        self.assertTrue(any("drops protected literal" in error for error in hidden_result.errors))
+
     def test_scores_recorded_document(self) -> None:
         case_id = self.first_case["id"]
         document = {

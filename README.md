@@ -19,6 +19,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - a review comment must make severity, trigger, impact, and evidence clear;
 - a review reply must answer the technical request without claiming unperformed work;
 - a discussion reply should add one useful fact, decision, question, or action instead of replaying the thread;
+- a final title or summary should describe the accepted repository state, not promote a discarded session-only proposal into project history;
 - a weekly report or status summary must group related activity into a few independent outcomes, expose results and next decisions in a short scan, and keep detailed proof in the supplied evidence layer;
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
 - repository policy can forbid AI assistance for a specific artifact even when it allows AI elsewhere.
@@ -84,7 +85,7 @@ The bundled updater can also be run directly:
 ```bash
 python3 /path/to/humanizer-cs/scripts/update.py check --force --json
 python3 /path/to/humanizer-cs/scripts/update.py upgrade \
-  --version v0.5.1 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
+  --version v0.5.2 --release-id RELEASE_ID --commit FULL_COMMIT_SHA \
   --confirm CONFIRMATION_KEY_FROM_CHECK
 ```
 

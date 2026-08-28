@@ -20,6 +20,10 @@ The audit used current public source and pinned the inspected revisions.
 
 No inspected project made all of these first-class: artifact-specific contracts, repository AI policy, evidence-level preservation, review severity, exact test claims, and restrained English-Chinese terminology.
 
+### Additional source review
+
+Observed on 2026-08-28, [LB623/no-negative-echo](https://github.com/LB623/no-negative-echo/tree/c771b7e6b0bd908c7690e401007a5044cbaf47e0) at `c771b7e` under the MIT License separates discarded session-only alternatives from facts that a final artifact still needs. The useful product distinction is between an unsaved or rejected conversational proposal and an actual change from the repository or user-approved baseline. `humanizer-cs` adopts that distinction only for developer communication: titles, PR bodies, comments, and engineering summaries should not promote abandoned drafting history into project history, while real removals, migrations, compatibility constraints, safety facts, requested comparisons, quotations, audits, and domain negation remain explicit. The upstream scanner, installation workflow, filename/code surfaces, and high-assurance mutation procedure are outside this skill's communication-only boundary and are not imported.
+
 ## Primary engineering guidance
 
 | Source | Relevant contract |
