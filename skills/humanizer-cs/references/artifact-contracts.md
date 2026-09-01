@@ -126,6 +126,8 @@ Remaining disagreement or question
 
 Do not restate the original finding or surrounding code unless the reference is needed to disambiguate the new state.
 
+Use the thread's addressing affordances instead of erasing them. An inline review reply is already attached to a comment and usually needs neither an `@handle` nor a blockquote. In a flat pull-request conversation, use a supplied or verified handle when several participants, intervening comments, or an explicit handoff make the addressee unclear. Quote only the smallest exact sentence or question needed to distinguish the point being answered; do not paste the full preceding comment.
+
 Example:
 
 ```markdown
@@ -145,6 +147,8 @@ One focused unresolved question or next action by default
 ```
 
 Do not recap the full thread unless the user explicitly needs a synthesis. A new discussion starts with the behavior or decision; a follow-up mentions only the new state. See [comment communication](comment-communication.md) for direct-reply versus inline guidance.
+
+In a flat issue or proposal thread, an exact `@handle` can identify who should answer or act, and a focused blockquote can anchor a delayed or multi-point response. Use both when recipient and point would otherwise be ambiguous. Do not invent a handle, paraphrase inside a quote, or add addressing syntax when the platform already makes the relationship obvious.
 
 When referencing prior art, classify the relationship instead of flattening it:
 same symptom, same root cause, partial overlap, superseded, already fixed, or

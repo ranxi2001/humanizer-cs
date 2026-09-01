@@ -28,6 +28,14 @@ Inline comments already point to a diff location. For a local naming, syntax, do
 
 Review replies are incremental. State only the new decision, code change, evidence, or unresolved disagreement. Repeat a symbol, SHA, or command when it disambiguates the update, not to make the reply look standalone.
 
+### Preserve contextual addressing
+
+A 2026-09-01 read-only audit revisited all 687 exact source URLs in corpus v1 and classified GitHub-rendered `user-mention` links and blockquotes without storing bodies or usernames. Among 306 comments and bodies authored by repository members or collaborators, 61 contained an account mention and 24 contained a blockquote. The pattern concentrated in flat issue and pull-request comments: 54 of 214 contained an account mention, 22 used a blockquote, and six used both. By contrast, none of the 22 maintainer-authored inline review replies added an account mention, and two used a blockquote.
+
+The observed messages use these devices for concrete routing: a [Go issue reply](https://github.com/golang/go/issues/76228#issuecomment-3518183258) addresses the reporter before requesting a separate reproduction, a [CPython issue reply](https://github.com/python/cpython/issues/107565#issuecomment-1694382170) quotes the pending question and hands the remaining decision to another participant, and a [Rust pull-request reply](https://github.com/rust-lang/rust/pull/58057#issuecomment-462736828) answers two quoted questions while directing one to a project team and another contributor. A multi-point [Arrow issue reply](https://github.com/apache/arrow/issues/48123#issuecomment-3540406326) uses focused quotations without a mention because the selected questions already identify the response.
+
+This supports a contextual rule, not a quota: preserve or add exact addressing when flat-thread ambiguity, a delayed response, multiple questions, or a handoff makes it useful. Inline placement and an immediately preceding one-point message are strong false-positive guards against mechanical mentions and quotations.
+
 Engineering summaries are status indexes. Use locators, exact states, blockers,
 and next owners; do not turn each row into a full task report.
 

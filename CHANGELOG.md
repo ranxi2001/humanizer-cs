@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3 - 2026-09-01
+
+- Preserve or add supplied and verified `@handle` addressing in flat or multi-party replies when the recipient, handoff, or requested owner would otherwise be unclear.
+- Use the smallest exact blockquote needed to anchor delayed or multi-point responses, while avoiding mechanical mentions and quotations in inline replies whose UI already provides context.
+- Ground the rule in a read-only audit of all 687 exact corpus source URLs and add paired evaluation coverage for positive addressing and the inline-reply false-positive guard.
+- Keep drafting separate from posting: a local mention may be part of the artifact, but the external notification remains behind the applicable action gate.
+
 ## 0.5.2 - 2026-08-28
 
 - Distinguish discarded session-only proposals from repository or user-approved baseline changes when rewriting titles, pull requests, comments, and engineering summaries.

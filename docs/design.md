@@ -44,6 +44,10 @@ flowchart LR
     baseline and accepted result, not discarded session-only proposals. This
     does not erase real removals, required negation, compatibility, safety,
     quotation, comparison, or audit facts.
+13. Reply rewrites preserve or add exact participant and quotation anchors when
+    flat-thread ambiguity, intervening comments, multiple questions, or a
+    handoff makes them decision-relevant. They do not invent handles, alter
+    quoted wording, or duplicate addressing already supplied by inline UI.
 
 ## Context architecture
 
@@ -74,7 +78,7 @@ Each fixture records:
 
 The dependency-free validator checks package structure and deterministic fixture invariants. These checks do not prove model behavior.
 
-`scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, audit labels, and case-specific formatting policies. It does not require exact wording, detect every contradiction or fabrication, or prove future behavior for another model, prompt, or client. Version `0.4.0` adds Chinese technical-prose fixtures for terminology, explicit referents, neutral labels, measured relations, concise complete rows, required headings, and unknown-cause boundaries. Version `0.5.0` adds summary-first fixtures for outcome grouping, evidence layering, section roles, and detailed-report preservation. Version `0.5.1` adds a final gate against mechanical fixed-column prose wrapping with structural Markdown exceptions. Version `0.5.2` distinguishes discarded session-only alternatives from real baseline changes and protects both omission and preservation behavior. Release evaluation still requires recorded outputs plus human review for factual equivalence and unsupported additions.
+`scripts/evaluate_model.py` can score recorded model outputs against the same fixture signals without network access. A recorded output file must identify `schema_version`, `model`, `observed_at`, `prompt_revision`, and per-case outputs. The runner checks protected literals, required signals, forbidden signals, policy-blocked output, audit labels, and case-specific formatting policies. It does not require exact wording, detect every contradiction or fabrication, or prove future behavior for another model, prompt, or client. Version `0.4.0` adds Chinese technical-prose fixtures for terminology, explicit referents, neutral labels, measured relations, concise complete rows, required headings, and unknown-cause boundaries. Version `0.5.0` adds summary-first fixtures for outcome grouping, evidence layering, section roles, and detailed-report preservation. Version `0.5.1` adds a final gate against mechanical fixed-column prose wrapping with structural Markdown exceptions. Version `0.5.2` distinguishes discarded session-only alternatives from real baseline changes and protects both omission and preservation behavior. Version `0.5.3` adds paired coverage for contextual mention-plus-quotation addressing and inline-reply restraint. Release evaluation still requires recorded outputs plus human review for factual equivalence and unsupported additions.
 
 The historical corpus is a separate evidence layer. It checks whether generic rules conflict with observed cross-project collaboration patterns, but it does not supply expected model outputs or treat frequency as quality.
 

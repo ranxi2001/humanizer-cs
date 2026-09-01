@@ -25,7 +25,7 @@ If AI assistance is prohibited, stop before rewriting. Do not evade the rule by 
 
 If the policy is unknown, search current repository instructions when tools and scope allow. Otherwise state the uncertainty before drafting.
 
-Drafting never authorizes posting. Keep issue creation, PR updates, reviews, comments, thread resolution, assignments, mentions, and reviewer requests behind the applicable action gate.
+Drafting never authorizes posting. Keep issue creation, PR updates, reviews, comments, thread resolution, assignments, posted mentions, and reviewer requests behind the applicable action gate. A local draft may contain an exact participant handle when the supplied or verified thread context requires explicit addressing; only the external action can trigger a notification or request attention.
 
 ## Evidence ladder
 
@@ -62,7 +62,7 @@ unless logs, code, and a producer-to-impact chain justify stronger wording.
 
 Copy these exactly unless the user explicitly asks to correct them and the correction is independently verified:
 
-- identifiers, symbols, package names, API resources, flags, labels, paths, and environment variables;
+- identifiers, symbols, package names, API resources, flags, labels, paths, environment variables, and user or team handles;
 - versions, SHAs, issue and PR numbers, URLs, timestamps, quantities, units, and benchmark parameters;
 - commands, output, error text, configuration fragments, and quoted maintainer language;
 - normative keywords such as MUST, SHOULD, MAY, required, optional, blocking, and non-blocking;

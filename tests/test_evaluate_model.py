@@ -107,6 +107,29 @@ class ModelEvaluatorTest(unittest.TestCase):
         self.assertFalse(hidden_result.passed)
         self.assertTrue(any("drops protected literal" in error for error in hidden_result.errors))
 
+    def test_contextual_addressing_cases_enforce_anchor_and_restraint(self) -> None:
+        address_case = self.cases["discussion-en-addresses-quoted-point"]
+        inline_case = self.cases["reply-en-does-not-repeat-inline-anchor"]
+        self.assertTrue(score_output(address_case, address_case["expected"]).passed)
+        self.assertTrue(score_output(inline_case, inline_case["expected"]).passed)
+
+        unaddressed_output = (
+            "Not in this PR. Keeping both paths would leave two retry contracts. "
+            "The compatibility change is already tracked in #184."
+        )
+        unaddressed_result = score_output(address_case, unaddressed_output)
+        self.assertFalse(unaddressed_result.passed)
+        self.assertTrue(any("drops protected literal" in error for error in unaddressed_result.errors))
+
+        repeated_anchor = (
+            "> Please cover the timeout path.\n\n"
+            "@reviewer-name, fixed in `abc1234`: `TestRetryOnTimeout` now covers the timeout path. "
+            "`go test ./pkg/controller/...` passes."
+        )
+        repeated_result = score_output(inline_case, repeated_anchor)
+        self.assertFalse(repeated_result.passed)
+        self.assertTrue(any("contains forbidden signal" in error for error in repeated_result.errors))
+
     def test_scores_recorded_document(self) -> None:
         case_id = self.first_case["id"]
         document = {

@@ -19,6 +19,7 @@
 - review comment 需要明确严重级别、触发路径、影响和证据；
 - review reply 需要直接回答技术问题，不能暗示未完成的修改或测试；
 - discussion 回复应增加事实、决策、问题或动作，不应把整段讨论重新复述一遍；
+- 平铺或多人 thread 中，如果明确收件人、交接对象或所回复的具体观点有助于协作，应保留或加入已提供、已核实的 `@handle` 和最小必要引用；
 - 最终标题和总结应说明仓库已接受的状态，不应把仅在会话中被弃用的方案写成项目历史；
 - 周报或工程总结需要把相关活动归并为少量独立结果，让读者快速看到结果和下一步，并把详细证明留在已有证据层；
 - 中英文转换需要保留标识符、规范性措辞、否定范围和项目统一术语；
@@ -101,7 +102,7 @@ python3 /path/to/humanizer-cs/scripts/update.py upgrade \
 使用 $humanizer-cs 把这个 issue 翻译为中文，并保留 Kubernetes API 术语。
 ```
 
-当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、结果优先的周报和执行摘要、manager-facing status update、中文研究记录、实验报告、故障总结、状态表格，以及增量评论和回复。
+当前版本支持英文、简体中文和中英文混合技术文本，覆盖 rewrite、audit、policy-blocked、结果优先的周报和执行摘要、manager-facing status update、中文研究记录、实验报告、故障总结、状态表格，以及带上下文 `@handle`、聚焦引用和 inline-reply 反例保护的增量评论与回复。
 
 ## 开发
 

@@ -923,6 +923,55 @@
         "backward compatible",
         "no breaking change"
       ]
+    },
+    {
+      "id": "discussion-en-addresses-quoted-point",
+      "artifact": "discussion",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "This is a flat pull-request conversation with several participants. @cache-owner asked, \"Should `RetryPolicy` stay configurable for one release?\" Two other comments followed before my reply. Rewrite my answer: No, not in this PR. Keeping both paths would leave two retry contracts. The compatibility change is already tracked in #184.",
+      "expected": "> Should `RetryPolicy` stay configurable for one release?\n\n@cache-owner, not in this PR. Keeping both paths would leave two retry contracts. The compatibility change is already tracked in #184.",
+      "protected_literals": [
+        "@cache-owner",
+        "`RetryPolicy`",
+        "#184"
+      ],
+      "required_signals": [
+        "> Should `RetryPolicy` stay configurable for one release?",
+        "@cache-owner, not in this PR",
+        "two retry contracts"
+      ],
+      "forbidden_signals": [
+        "flat pull-request conversation",
+        "Thanks for the insightful question",
+        "several participants"
+      ]
+    },
+    {
+      "id": "reply-en-does-not-repeat-inline-anchor",
+      "artifact": "review-reply",
+      "locale": "en",
+      "mode": "rewrite",
+      "policy": "allowed",
+      "input": "This is an inline review reply already nested under @reviewer-name's request to cover the timeout path. Rewrite my reply: I fixed it in `abc1234`, added `TestRetryOnTimeout`, and `go test ./pkg/controller/...` passes.",
+      "expected": "Fixed in `abc1234`: `TestRetryOnTimeout` now covers the timeout path. `go test ./pkg/controller/...` passes.",
+      "protected_literals": [
+        "`abc1234`",
+        "`TestRetryOnTimeout`",
+        "`go test ./pkg/controller/...`"
+      ],
+      "required_signals": [
+        "Fixed in `abc1234`",
+        "covers the timeout path",
+        "passes"
+      ],
+      "forbidden_signals": [
+        "@reviewer-name",
+        ">",
+        "already nested",
+        "Thanks"
+      ]
     }
   ]
 }

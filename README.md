@@ -19,6 +19,7 @@ Most humanizer skills are built for articles, blogs, academic prose, or detector
 - a review comment must make severity, trigger, impact, and evidence clear;
 - a review reply must answer the technical request without claiming unperformed work;
 - a discussion reply should add one useful fact, decision, question, or action instead of replaying the thread;
+- a flat or multi-party reply should name the supplied or verified participant and quote the exact point when those anchors make the addressee or handoff clear;
 - a final title or summary should describe the accepted repository state, not promote a discarded session-only proposal into project history;
 - a weekly report or status summary must group related activity into a few independent outcomes, expose results and next decisions in a short scan, and keep detailed proof in the supplied evidence layer;
 - English-Chinese translation must preserve identifiers, normative language, and project terminology;
@@ -110,6 +111,7 @@ The skill supports:
 - Chinese research notes, experiment reports, incident summaries, and status tables;
 - project templates and project-specific terminology;
 - incremental comments and replies with an explicit no-post gate;
+- contextual `@handle` and focused-blockquote addressing with inline-reply false-positive guards;
 - policy-blocked output when AI assistance is not allowed.
 
 ## Repository layout

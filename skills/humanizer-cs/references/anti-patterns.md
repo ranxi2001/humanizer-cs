@@ -13,6 +13,7 @@ AI-writing signals are editing clues, not proof of authorship. Fix trust and rev
 | P1 | Vague finding | "This may cause issues" gives no reachable impact | Name trigger, path, consequence, and evidence |
 | P1 | Diff narration | A PR lists files instead of behavior | Describe old and new contract; let the diff show files |
 | P1 | Local report paste | A PR body or comment repeats full investigation notes | Use locators, validation, risks, and the reviewer entry point |
+| P1 | Addressing erasure | A flat or multi-party reply drops the exact participant or point, leaving readers to infer who should answer | Restore a supplied or verified `@handle`, a focused exact blockquote, or both when they materially disambiguate the reply |
 | P1 | Template overfill | Empty sections and repeated summaries hide the decision | Keep required fields; remove sections that add no decision value when allowed |
 | P1 | Prior-art flattening | Related issues or PRs are called duplicate or unrelated without evidence | Name same symptom, same root cause, partial overlap, fixed, or superseded |
 | P1 | Session-residue framing | A discarded chat proposal becomes the PR title, opening contrast, non-goal, or `X-free` compliance claim | Regenerate from the accepted baseline; mention the alternative only when the artifact needs a real change, comparison, compatibility, safety, quotation, or audit fact |
@@ -53,7 +54,8 @@ Do not rewrite solely because the text contains:
 - required templates or genuine work boundaries that need fewer than three or
   more than five main items;
 - mixed Chinese and English required by source identifiers and community terminology;
-- courtesy consistent with the contributor's own voice.
+- courtesy consistent with the contributor's own voice;
+- an exact participant mention or focused blockquote that makes a flat, delayed, or multi-point reply unambiguous;
 - line breaks required by headings, separate list items, blockquotes, tables,
   code fences, diffs, templates, syntax-sensitive content, or an explicit user
   or repository formatting rule.

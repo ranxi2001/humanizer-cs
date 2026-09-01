@@ -20,6 +20,20 @@ If it adds none of these, do not produce a redundant technical comment. A short 
 - **Inline review:** rely on the diff location; one or two focused sentences are often enough.
 - **Follow-up:** mention only what changed since the previous message.
 
+## Address the participant or point when needed
+
+GitHub issue and pull-request conversations are often flat even when the prose is a reply. Use a supplied or verified `@handle` when the message targets one participant among several, follows intervening comments, hands off a question or action, or asks a domain owner to decide. The handle is routing, not a courtesy wrapper. Including it in a local draft does not authorize the later post or notification.
+
+Use a Markdown blockquote when the response addresses one question or claim in a long or multi-point comment. Quote the smallest exact span that identifies the point, then answer it directly. Combine the quote and handle when both the recipient and the selected point would otherwise be unclear:
+
+```markdown
+> Exact question being answered
+
+@verified-handle, direct answer, evidence, and next action.
+```
+
+Do not add either device mechanically. Inline review replies and other visibly threaded replies already carry their addressee and location. An immediately preceding, one-point comment may also be clear without repetition. Do not quote an entire comment, nested history, or unrelated logs merely to make the reply look conversational, and never invent a handle or quoted wording.
+
 For a direct reply, use this as an optional order, not a checklist:
 
 ```text

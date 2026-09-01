@@ -38,6 +38,7 @@ Determine:
 - target repository and its templates, contribution rules, language, terminology, and AI policy;
 - audience and decision: reproduce, accept scope, review, change code, answer a question, approve, report status, or escalate a blocker;
 - thread state: new thread, direct reply, or follow-up, and the one new fact, decision, disagreement, question, or action the draft should add;
+- addressing context: flat or threaded UI, supplied or verified participant handles, intervening comments, and any exact prior sentence that must be quoted to identify the point being answered;
 - available evidence: source refs, reproduction, commands, results, CI, measurements, and unresolved assumptions.
 - communication baseline: the repository or user-approved state that the artifact must explain, distinct from discarded session-only drafts or wording corrections.
 
@@ -52,7 +53,7 @@ Read the target project's current rules before editing public text.
 - If the project forbids AI assistance for the artifact, stop without producing a rewritten draft. Identify the rule and let the contributor respond in their own words.
 - If disclosure is required, retain or add the required disclosure without implying a level of human verification that did not occur.
 - Preserve official templates, hidden comments, required checklists, issue-closing syntax, release-note markers, and bot commands.
-- Never imitate a named maintainer or infer permission to post, approve, resolve, assign, mention, or request review.
+- Never imitate a named maintainer or infer permission to post, approve, resolve, assign, or request review. A local draft may include a supplied or verified participant handle when explicit addressing helps the thread; posting that mention remains a separate external action.
 
 ## Freeze technical truth
 
@@ -95,11 +96,12 @@ Across all artifacts:
 8. Remove canned praise, multi-sentence preambles, repeated summaries, file-by-file narration, and offers to continue.
 9. In a direct reply, keep at most one brief, context-specific acknowledgment when it helps the conversation (for example, `Good point.` or `Thanks for sharing this.`). Do not make it a fixed greeting or a substitute for the answer. For a new issue or inline finding, start with the behavior or question.
 10. After any acknowledgment, answer or disagree directly, give only the evidence needed for that decision, and usually leave one focused question or next action. A short coordination reply that closes a request or records ownership may stand alone.
-11. Match context depth to the artifact. Do not expand a local inline comment into a standalone report, make an incremental reply repeat settled context, or turn a weekly status row into a project report.
-12. Prefer concrete subjects and actions over process narration such as `I checked the relevant paths`; state an unverified boundary next to the result and stop.
-13. In formal Chinese technical prose, use established terms, explicit referents, and neutral labels. Prefer measured relations over rhetorical contrast, let complete rows stay short, and mark unknown causes without inventing an explanation.
-14. For an `engineering-summary`, first group the source into a few independent outcomes, then expose result or state, value or risk, and next action. Keep proof chains, commands, and theory in the supplied evidence layer unless they change the reader's decision. Use 3-5 main items and a 15-second readback as manager-summary defaults, not hard limits; preserve detailed evidence when the artifact is a technical report rather than its executive summary.
-15. Build titles, openings, and summaries from the accepted, evidence-backed state. Do not turn a discarded session-only alternative or an instruction such as `do not mention X` into an `X-free` label, contrast, euphemism, or compliance claim. Preserve real baseline changes, required negation, safety and compatibility facts, quotations, audits, and requested comparisons.
+11. Preserve useful addressing signals in comments and replies. In a flat or multi-party thread, add a supplied or verified `@handle` when the addressee, handoff, or requested owner would otherwise be unclear; quote the smallest exact prior span when the reply answers one point among several. Do not add either mechanically when inline or threaded UI, or the immediately preceding one-point comment, already supplies the anchor.
+12. Match context depth to the artifact. Do not expand a local inline comment into a standalone report, make an incremental reply repeat settled context, or turn a weekly status row into a project report.
+13. Prefer concrete subjects and actions over process narration such as `I checked the relevant paths`; state an unverified boundary next to the result and stop.
+14. In formal Chinese technical prose, use established terms, explicit referents, and neutral labels. Prefer measured relations over rhetorical contrast, let complete rows stay short, and mark unknown causes without inventing an explanation.
+15. For an `engineering-summary`, first group the source into a few independent outcomes, then expose result or state, value or risk, and next action. Keep proof chains, commands, and theory in the supplied evidence layer unless they change the reader's decision. Use 3-5 main items and a 15-second readback as manager-summary defaults, not hard limits; preserve detailed evidence when the artifact is a technical report rather than its executive summary.
+16. Build titles, openings, and summaries from the accepted, evidence-backed state. Do not turn a discarded session-only alternative or an instruction such as `do not mention X` into an `X-free` label, contrast, euphemism, or compliance claim. Preserve real baseline changes, required negation, safety and compatibility facts, quotations, audits, and requested comparisons.
 
 Do not inject humor, first-person anecdotes, emotional reactions, sentence fragments, or deliberate imperfections to simulate a person. Natural developer voice comes from bounded claims and visible judgment.
 

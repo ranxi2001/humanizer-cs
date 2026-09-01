@@ -1,21 +1,21 @@
 {
   "files": {
     "LICENSE": "5088523eaa6d6345df7812be292bf577010e2009ad1f83a937f39ef0a770171a",
-    "SKILL.md": "f09597571630dc11b813694db541e00644376f650364ca4d52a967c112f5aa86",
-    "VERSION": "26e0ab83aa1ff6bd0ae3882787a92663aa19db128e1241ffc99375fb9ca0c121",
+    "SKILL.md": "076340cb74956bb4c51415998a21f2b4f38676a2fab383e97c50350db97893a0",
+    "VERSION": "27ecff1fcdaf65ab46c1bb99c1072d6d134a0e8dd97dd95cfa88696b9ed453b2",
     "agents/openai.yaml": "d8656fa0759332739ab660d580dc243033c4f8bcd6720346b1ca69efb8376037",
-    "references/anti-patterns.md": "83f8d133506c1a7e1d5a662ea470b423bfbc51b9f9774d566721ced57f4b9744",
-    "references/artifact-contracts.md": "efe5633354b7f91fe56894756fb46a7f4503f61037d271a1d116ce8d4c0bd834",
+    "references/anti-patterns.md": "202393f9e62ecbd57b335bbc7bb0001dc75964cee1832e8832ece7f031dc9a69",
+    "references/artifact-contracts.md": "a5d15b2e3a31e59d90d432c682de3fd0c1cdd048fa49887ca6673af0ffcdfa00",
     "references/bilingual-terminology.md": "fc10eafa663e658980f7e51933983668b12b3ee9d292ddb05a41326fc72b936c",
     "references/chinese-technical-prose.md": "eecaae065318d8e475b7a971b3b624cee9b237c3327c0b1967f0e2ac35d2b7b5",
-    "references/comment-communication.md": "6d0bfd857bf7e2885073865ed9354824bd1edbdca436ad5b9f9c7d97bb0dd369",
+    "references/comment-communication.md": "e06523948278d9aef635608a2299d741da02222139d83daa5e3c7f532ec42824",
     "references/engineering-summaries.md": "4f0a8198290b2773c1e32b9f5c9bc12bd7c398d540a79edcf0e554548cdeceb2",
-    "references/field-evidence.md": "ab4a126cc45ec4cf54bd74936c6d915a26d4d4a1e7f5a3b7c2824afb3320e5d9",
-    "references/trust-and-policy.md": "ab2e743190e178bd765d974e0e7df64c00158184904d24723105a0685a18a751",
+    "references/field-evidence.md": "b70d6010d0168b6e0b510b5231373a5cfb4cd804189464245b6fb3b1cc9982eb",
+    "references/trust-and-policy.md": "a15db900c59b8b1ab4afb28685f50f85307d3ad70fc41a82e0487cc5dafe44d0",
     "scripts/update.py": "aec640a3fe9ad4bc7f3098a3d2f2578ba6c9403eb15fe47c5644a0855671d54d"
   },
   "name": "humanizer-cs",
   "repository": "ranxi2001/humanizer-cs",
   "schema_version": 1,
-  "version": "0.5.2"
+  "version": "0.5.3"
 }
